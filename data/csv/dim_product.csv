@@ -1,0 +1,62 @@
+product_key,product_id,product_name,brand,category,price_band,list_price,std_cost
+-1,N/A,Produit inconnu,N/A,N/A,N/A,0,0.0
+1,SKU-001,Casque sans fil,Nordik,Électronique,50–150 €,129,95.46
+2,SKU-002,Enceinte Bluetooth,Nordik,Électronique,50–150 €,89,67.64
+3,SKU-003,Montre connectée,Altis,Électronique,150–300 €,199,145.27
+4,SKU-004,Tablette 10 pouces,Altis,Électronique,> 300 €,329,259.91
+5,SKU-005,Écran 27 pouces,Vexa,Électronique,150–300 €,249,194.22
+6,SKU-006,Clavier mécanique,Vexa,Électronique,50–150 €,119,85.68
+7,SKU-007,Souris ergonomique,Vexa,Électronique,50–150 €,59,41.3
+8,SKU-008,Webcam HD,Nordik,Électronique,50–150 €,69,48.99
+9,SKU-009,Batterie externe,Orion,Électronique,< 50 €,39,25.74
+10,SKU-010,Aspirateur robot,Orion,Électronique,150–300 €,299,230.23
+11,SKU-011,Lampe design,Lumea,Maison & Déco,50–150 €,79,41.08
+12,SKU-012,Canapé 3 places,Lumea,Maison & Déco,> 300 €,899,539.4
+13,SKU-013,Plaid en laine,Kora,Maison & Déco,50–150 €,59,29.5
+14,SKU-014,Set de vaisselle,Kora,Maison & Déco,50–150 €,69,37.26
+15,SKU-015,Miroir rond,Lumea,Maison & Déco,50–150 €,89,47.17
+16,SKU-016,Tapis berbère,Kora,Maison & Déco,150–300 €,199,115.42
+17,SKU-017,Cadre photo,Orion,Maison & Déco,< 50 €,25,12.0
+18,SKU-018,Bougie parfumée,Kora,Maison & Déco,< 50 €,19,8.55
+19,SKU-019,Étagère murale,Orion,Maison & Déco,< 50 €,49,26.95
+20,SKU-020,Coussin en lin,Kora,Maison & Déco,< 50 €,29,13.63
+21,SKU-021,Veste en cuir,Maren,Mode,150–300 €,249,109.56
+22,SKU-022,Jean slim,Maren,Mode,50–150 €,79,31.6
+23,SKU-023,Sneakers urbaines,Maren,Mode,50–150 €,109,50.14
+24,SKU-024,Robe d'été,Salto,Mode,50–150 €,89,33.82
+25,SKU-025,Pull en laine,Salto,Mode,50–150 €,99,41.58
+26,SKU-026,Sac cabas,Salto,Mode,50–150 €,119,48.79
+27,SKU-027,Écharpe,Salto,Mode,< 50 €,39,14.04
+28,SKU-028,Manteau long,Maren,Mode,150–300 €,229,103.05
+29,SKU-029,Chemise en lin,Salto,Mode,50–150 €,69,26.91
+30,SKU-030,Ceinture en cuir,Maren,Mode,< 50 €,49,18.13
+31,SKU-031,Tente 2 places,Altis,Sport & Outdoor,150–300 €,189,113.4
+32,SKU-032,Sac à dos 40L,Altis,Sport & Outdoor,50–150 €,99,56.43
+33,SKU-033,Chaussures de trail,Vexa,Sport & Outdoor,50–150 €,129,74.82
+34,SKU-034,Vélo d'appartement,Vexa,Sport & Outdoor,> 300 €,449,287.36
+35,SKU-035,Tapis de yoga,Kora,Sport & Outdoor,< 50 €,35,18.2
+36,SKU-036,Haltères 2x10kg,Orion,Sport & Outdoor,50–150 €,59,33.04
+37,SKU-037,Gourde isotherme,Orion,Sport & Outdoor,< 50 €,29,14.5
+38,SKU-038,Veste imperméable,Altis,Sport & Outdoor,50–150 €,139,82.01
+39,SKU-039,Montre GPS,Altis,Sport & Outdoor,150–300 €,229,151.14
+40,SKU-040,Corde à sauter,Orion,Sport & Outdoor,< 50 €,15,6.75
+41,SKU-041,Sérum visage,Lumea,Beauté & Santé,< 50 €,45,14.4
+42,SKU-042,Crème hydratante,Lumea,Beauté & Santé,< 50 €,32,9.92
+43,SKU-043,Parfum 50 ml,Maren,Beauté & Santé,50–150 €,79,27.65
+44,SKU-044,Palette maquillage,Maren,Beauté & Santé,50–150 €,55,18.7
+45,SKU-045,Brosse à dents électrique,Nordik,Beauté & Santé,50–150 €,69,27.6
+46,SKU-046,Huile capillaire,Kora,Beauté & Santé,< 50 €,28,8.4
+47,SKU-047,Gel douche bio,Kora,Beauté & Santé,< 50 €,9,2.97
+48,SKU-048,Masque à l'argile,Lumea,Beauté & Santé,< 50 €,18,5.22
+49,SKU-049,Coffret soin,Maren,Beauté & Santé,50–150 €,64,23.04
+50,SKU-050,Sèche-cheveux pro,Nordik,Beauté & Santé,50–150 €,119,52.36
+51,SKU-051,Jeu de société stratégie,Salto,Jeux & Loisirs,< 50 €,39,24.18
+52,SKU-052,Puzzle 1000 pièces,Salto,Jeux & Loisirs,< 50 €,22,12.76
+53,SKU-053,Console portable,Vexa,Jeux & Loisirs,150–300 €,299,227.24
+54,SKU-054,Jeu vidéo collector,Vexa,Jeux & Loisirs,50–150 €,79,55.3
+55,SKU-055,Set de construction 1200 pcs,Orion,Jeux & Loisirs,50–150 €,89,56.96
+56,SKU-056,Drone loisir,Vexa,Jeux & Loisirs,50–150 €,149,107.28
+57,SKU-057,Livre illustré,Salto,Jeux & Loisirs,< 50 €,24,13.2
+58,SKU-058,Kit créatif,Kora,Jeux & Loisirs,< 50 €,34,19.38
+59,SKU-059,Jeu de cartes,Salto,Jeux & Loisirs,< 50 €,12,6.0
+60,SKU-060,Trottinette électrique,Altis,Jeux & Loisirs,> 300 €,399,295.26

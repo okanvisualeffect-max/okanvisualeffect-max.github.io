@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail Analytics 360 — Projet Power BI de démonstration</title>
+<meta name="description" content="Rapport interactif de démonstration (5 pages, filtrage croisé, RLS, prévision), modèle sémantique, mesures DAX, Power Query et dataset synthétique.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2c811'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%231b1600'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%231b1600'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='%231b1600'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <a class="brand" href="index.html" aria-label="Accueil"><span class="brand-mark">OS</span><span>Okan SAHIN</span></a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="index.html#profil">Profil</a><a href="index.html#competences">Compétences</a><a href="projet-powerbi.html" aria-current="page">Rapport Power BI</a><a href="data-warehouse.html">Data warehouse</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" data-theme-toggle aria-label="Changer de thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+      <button class="icon-btn nav-burger" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="container">
+  <div class="page-hero">
+    <div class="eyebrow">Projet phare · Power BI</div>
+    <h1>Retail Analytics 360</h1>
+    <p class="lead">Rapport décisionnel d'une enseigne omnicanale fictive (« Maison Orion »), de l'entrepôt de données jusqu'au tableau de bord. Utilisez les filtres, cliquez sur les barres, les tuiles et les segments : tout se recalcule.</p>
+    <div class="disclaimer"><span aria-hidden="true">ℹ️</span><span><b>Projet de démonstration.</b> Entreprise, clients et chiffres sont fictifs (données synthétiques générées par le pipeline du dépôt). Le rapport ci-dessous est une <b>réplique web interactive</b> de la logique d'un rapport Power BI ; le modèle sémantique, les mesures DAX et le code Power Query sont fournis pour le reconstruire dans Power BI Desktop.</span></div>
+  </div>
+
+  <div class="tabs" role="tablist" id="tabs" aria-label="Sections du projet">
+    <button class="tab" role="tab" data-tab="rapport" aria-selected="true">Rapport interactif</button>
+    <button class="tab" role="tab" data-tab="modele" aria-selected="false">Modèle de données</button>
+    <button class="tab" role="tab" data-tab="dax" aria-selected="false">Mesures DAX</button>
+    <button class="tab" role="tab" data-tab="pq" aria-selected="false">Power Query</button>
+    <button class="tab" role="tab" data-tab="securite" aria-selected="false">Sécurité &amp; performance</button>
+    <button class="tab" role="tab" data-tab="dataset" aria-selected="false">Dataset &amp; code</button>
+  </div>
+
+  <!-- ═════════ Rapport ═════════ -->
+  <div class="tabpanel" id="tab-rapport" role="tabpanel">
+    <div class="pbi">
+      <div class="pbi-top"><span class="path">Maison Orion › <b>Retail Analytics 360</b></span><span class="chip" id="rlsBadge" hidden></span><span class="sp"></span><span>Données synthétiques · actualisées au 31/10/2026</span></div>
+      <div class="pbi-filters" role="group" aria-label="Filtres du rapport">
+        <div class="fgroup"><label>Période</label><div class="seg" id="fYear"></div></div>
+        <div class="fgroup"><label for="fRegion">Région</label><select class="sel" id="fRegion"></select></div>
+        <div class="fgroup"><label for="fChannel">Canal</label><select class="sel" id="fChannel"></select></div>
+        <div class="fgroup"><label for="fCat">Catégorie</label><select class="sel" id="fCat"></select></div>
+        <div class="fgroup"><label for="fSeg">Segment client</label><select class="sel" id="fSeg"></select></div>
+        <div class="fgroup"><label for="fRole">Afficher en tant que (RLS)</label><select class="sel" id="fRole" style="max-width:250px"></select></div>
+        <button class="btn sm" id="fReset" type="button">↺ Réinitialiser</button>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+      <div class="pbi-canvas" id="pbiCanvas" aria-live="polite"><p class="muted" style="grid-column:1/-1;padding:40px">Chargement du rapport…</p></div>
+      <div class="pbi-pages" id="pbiPages" role="tablist" aria-label="Pages du rapport"></div>
+    </div>
+    <p class="note">Astuce : cliquez sur une barre (catégorie, segment, région…) pour filtrer tout le rapport, recliquez pour retirer le filtre. Le bouton ▦ de chaque visuel affiche ses données sous forme de tableau. Changez le rôle (RLS) pour voir ce que verrait un responsable régional.</p>
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Interactions</h3><p class="muted" style="font-size:14px;margin:0">Filtrage croisé, période de comparaison N-1 « comparable », prévision saisonnière avec intervalle, narratif automatique, vue tableau pour l'accessibilité.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Choix de dataviz</h3><p class="muted" style="font-size:14px;margin:0">Un message par visuel, pas de double axe ni de camembert, palette validée daltonisme et contraste, thème clair/sombre, labels sélectifs.</p></div>
+      <div class="card"><h3 style="font-size:17px;margin-bottom:8px">Fiabilité</h3><p class="muted" style="font-size:14px;margin:0">Tous les chiffres viennent de la couche gold : réconciliation comptable bronze → gold et 39 tests de qualité (voir page Data warehouse).</p></div>
+    </div>
+  </div>
+
+  <!-- ═════════ Modèle ═════════ -->
+  <div class="tabpanel" id="tab-modele" role="tabpanel" hidden>
+    <p class="lead" style="margin:0 0 24px">Vue « Modèle » : une étoile pure, deux tables de faits qui partagent des dimensions conformes. Cliquez sur une table pour voir son grain et ses colonnes.</p>
+    <div class="schema-wrap">
+      <div class="card schema" id="modelSchema"></div>
+      <div class="card" id="modelPanel"></div>
+    </div>
+    <h3 style="margin:48px 0 16px;font-size:22px">Relations</h3>
+    <div class="card" style="padding:0;overflow:auto"><table class="dtable" style="text-align:left"><thead><tr><th>De (1)</th><th>Vers (∗)</th><th>Cardinalité</th><th>État</th><th>Remarque</th></tr></thead><tbody id="relBody"></tbody></table></div>
+    <h3 style="margin:48px 0 16px;font-size:22px">Décisions de modélisation</h3>
+    <div class="principles" id="decisions"></div>
+  </div>
+
+  <!-- ═════════ DAX ═════════ -->
+  <div class="tabpanel" id="tab-dax" role="tabpanel" hidden>
+    <p class="lead" style="margin:0 0 8px">29 mesures organisées par famille, dans une table de mesures dédiée. Fichier source : <code>powerbi/measures.dax</code>.</p>
+    <p class="note" style="margin-bottom:28px">Transparence : ces mesures n'ont pas été exécutées dans Power BI Desktop depuis l'environnement qui a généré ce site ; leur logique est alignée sur les requêtes SQL testées (<code>sql/03_analytics.sql</code>) et sur les agrégats du pipeline.</p>
+    <div class="dax-list" id="daxList"></div>
+  </div>
+
+  <!-- ═════════ Power Query ═════════ -->
+  <div class="tabpanel" id="tab-pq" role="tabpanel" hidden>
+    <p class="lead" style="margin:0 0 28px">Chargement paramétré (<code>DataPath</code>), types stricts, colonnes inutiles retirées, filtre <code>RangeStart / RangeEnd</code> poussé à la source pour l'actualisation incrémentielle. Fichier source : <code>powerbi/queries.pq</code>.</p>
+    <div class="dax-list" id="pqList"></div>
+  </div>
+
+  <!-- ═════════ Sécurité & performance ═════════ -->
+  <div class="tabpanel" id="tab-securite" role="tabpanel" hidden>
+    <p class="lead" style="margin:0 0 32px">Design cible d'un modèle prêt pour la production. <span class="chip">design documenté</span> La RLS est démontrable dans l'onglet « Rapport » (sélecteur « Afficher en tant que »).</p>
+    <div class="grid g2" style="gap:24px">
+      <div class="card"><h3 style="font-size:19px;margin-bottom:10px">🔒 Sécurité au niveau des lignes (RLS)</h3>
+        <p class="muted" style="font-size:15px">RLS <b style="color:var(--ink)">dynamique</b> : une table <code>security_map</code> (e-mail → région) et un filtre DAX unique basé sur <code>USERPRINCIPALNAME()</code>. Un seul rôle à maintenir, la liste des accès vit dans les données.</p>
+        <ul class="muted" style="font-size:14px;padding-left:18px"><li>Le filtre est posé sur <code>dim_geography</code> et se propage aux faits (relation 1 → ∗).</li><li>Rôle « Direction » sans filtre ; test avec « Afficher en tant que ».</li><li>Pas de filtre bidirectionnel : pas de fuite par rebond de relation.</li></ul>
+        <button class="btn sm" id="tryRls" type="button">Essayer dans le rapport →</button></div>
+      <div class="card"><h3 style="font-size:19px;margin-bottom:10px">⚡ Performance du modèle</h3>
+        <table class="dtable" style="text-align:left;font-size:13.5px"><tbody>
+          <tr><td>Étoile pure, clés entières</td><td>Compression VertiPaq et jointures rapides</td></tr>
+          <tr><td>Colonnes inutiles retirées (<code>email_hash</code>…)</td><td>Moins de cardinalité, modèle plus léger</td></tr>
+          <tr><td>Mesures explicites, pas de colonnes calculées lourdes</td><td>Calcul à la demande, moteur de formule optimisé</td></tr>
+          <tr><td>Variables <code>VAR</code> et <code>DIVIDE</code></td><td>Évaluation unique, pas d'erreur de division</td></tr>
+          <tr><td>Dimension date dédiée, marquée</td><td>Time intelligence fiable et rapide</td></tr>
+          <tr><td>Analyse avec DAX Studio / Performance Analyzer</td><td>Mesure avant d'optimiser</td></tr></tbody></table></div>
+      <div class="card"><h3 style="font-size:19px;margin-bottom:10px">🧱 Modèle composite &amp; agrégations</h3>
+        <p class="muted" style="font-size:15px">Scénario volumétrie élevée : les agrégats (mois × région × catégorie) sont en mode <b style="color:var(--ink)">Import</b> et répondent aux visuels de synthèse ; le détail ligne de commande reste en <b style="color:var(--ink)">DirectQuery</b> et n'est interrogé qu'en drill-through.</p>
+        <p class="muted" style="font-size:14px;margin:0">C'est exactement le rôle des cubes JSON utilisés par ce rapport web : un agrégat compact devant le détail.</p></div>
+      <div class="card"><h3 style="font-size:19px;margin-bottom:10px">🔄 Actualisation incrémentielle</h3>
+        <p class="muted" style="font-size:15px">Paramètres <code>RangeStart</code> / <code>RangeEnd</code> sur <code>fact_sales</code> : archive de 3 ans, actualisation du dernier mois seulement. Le filtre est « repoussé » à la source (query folding) pour ne lire que les partitions utiles.</p>
+        <p class="muted" style="font-size:14px;margin:0">Condition : une colonne date/heure stable et un chargement idempotent côté entrepôt (voir page Data warehouse).</p></div>
+      <div class="card" style="grid-column:1/-1"><h3 style="font-size:19px;margin-bottom:10px">🧭 Gouvernance &amp; cycle de vie</h3>
+        <div class="grid g3" style="gap:16px">
+          <div><b>Environnements</b><p class="muted" style="font-size:14px;margin:4px 0 0">Développement → test → production via pipelines de déploiement ; paramètres de source par environnement.</p></div>
+          <div><b>Jeux de données certifiés</b><p class="muted" style="font-size:14px;margin:4px 0 0">Un modèle sémantique central certifié, des rapports « minces » connectés : une seule définition du chiffre d'affaires.</p></div>
+          <div><b>Traçabilité</b><p class="muted" style="font-size:14px;margin:4px 0 0">Lignage source → gold documenté, étiquettes de sensibilité, dictionnaire de données, journal des changements.</p></div></div></div>
+    </div>
+  </div>
+
+  <!-- ═════════ Dataset ═════════ -->
+  <div class="tabpanel" id="tab-dataset" role="tabpanel" hidden>
+    <p class="lead" style="margin:0 0 28px">Tout est reproductible : les CSV de la couche gold sont prêts à être chargés dans Power BI Desktop, et le pipeline qui les génère est dans le dépôt.</p>
+    <div class="grid g2" style="gap:24px;align-items:start">
+      <div><h3 style="font-size:20px;margin-bottom:14px">Télécharger les tables (couche gold)</h3>
+        <div class="card" style="padding:0;overflow:auto"><table class="dtable" style="text-align:left"><thead><tr><th>Table</th><th>Type</th><th>Lignes</th><th></th></tr></thead><tbody id="dlBody"></tbody></table></div></div>
+      <div><h3 style="font-size:20px;margin-bottom:14px">Reconstruire le rapport dans Power BI Desktop</h3>
+        <ol class="muted" style="padding-left:20px;font-size:15px;display:grid;gap:8px;margin:0">
+          <li>Télécharger les 7 CSV dans un dossier ; créer le paramètre <code>DataPath</code>.</li>
+          <li>Coller les requêtes de l'onglet « Power Query » (<code>fnCsv</code> d'abord).</li>
+          <li>Créer les relations de l'onglet « Modèle » (date de commande active, expédition/livraison inactives).</li>
+          <li>Marquer <code>dim_date[date]</code> comme table de dates, masquer les clés.</li>
+          <li>Créer la table <code>_Mesures</code> et coller <code>measures.dax</code>.</li>
+          <li>Reproduire les 5 pages (visuels et interactions décrits dans MODEL.md).</li></ol>
+        <h3 style="font-size:20px;margin:28px 0 12px">Régénérer les données</h3><div id="runCmd"></div></div>
+    </div>
+    <h3 style="font-size:20px;margin:44px 0 14px">Structure du dépôt</h3><div id="tree"></div>
+  </div>
+</div>
+</main>
+
+<footer><div class="container"><span>© <span id="yr"></span> Okan SAHIN · Projet de démonstration (données synthétiques)</span><span><a href="index.html">← Retour au CV</a> · <a href="data-warehouse.html">Architecture data warehouse →</a></span></div></footer>
+
+<script src="assets/js/common.js"></script>
+<script src="assets/js/viz.js"></script>
+<script src="assets/js/snippets.js"></script>
+<script src="assets/js/schema.js"></script>
+<script src="assets/js/dashboard.js"></script>
+<script src="assets/js/project.js"></script>
+</body>
+</html>

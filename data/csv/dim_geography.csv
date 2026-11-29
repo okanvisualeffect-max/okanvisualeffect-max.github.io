@@ -1,0 +1,40 @@
+geography_key,city,department_code,region,country
+-1,Inconnue,N/A,Inconnue,N/A
+1,Paris,75,Île-de-France,France
+2,Versailles,78,Île-de-France,France
+3,Créteil,94,Île-de-France,France
+4,Lyon,69,Auvergne-Rhône-Alpes,France
+5,Grenoble,38,Auvergne-Rhône-Alpes,France
+6,Clermont-Ferrand,63,Auvergne-Rhône-Alpes,France
+7,Bordeaux,33,Nouvelle-Aquitaine,France
+8,Limoges,87,Nouvelle-Aquitaine,France
+9,Poitiers,86,Nouvelle-Aquitaine,France
+10,Toulouse,31,Occitanie,France
+11,Montpellier,34,Occitanie,France
+12,Perpignan,66,Occitanie,France
+13,Lille,59,Hauts-de-France,France
+14,Amiens,80,Hauts-de-France,France
+15,Dunkerque,59,Hauts-de-France,France
+16,Strasbourg,67,Grand Est,France
+17,Metz,57,Grand Est,France
+18,Reims,51,Grand Est,France
+19,Marseille,13,Provence-Alpes-Côte d'Azur,France
+20,Nice,06,Provence-Alpes-Côte d'Azur,France
+21,Toulon,83,Provence-Alpes-Côte d'Azur,France
+22,Nantes,44,Pays de la Loire,France
+23,Angers,49,Pays de la Loire,France
+24,Le Mans,72,Pays de la Loire,France
+25,Rouen,76,Normandie,France
+26,Caen,14,Normandie,France
+27,Le Havre,76,Normandie,France
+28,Rennes,35,Bretagne,France
+29,Brest,29,Bretagne,France
+30,Vannes,56,Bretagne,France
+31,Dijon,21,Bourgogne-Franche-Comté,France
+32,Besançon,25,Bourgogne-Franche-Comté,France
+33,Belfort,90,Bourgogne-Franche-Comté,France
+34,Tours,37,Centre-Val de Loire,France
+35,Orléans,45,Centre-Val de Loire,France
+36,Bourges,18,Centre-Val de Loire,France
+37,Ajaccio,2A,Corse,France
+38,Bastia,2B,Corse,France

@@ -1,0 +1,110 @@
+{
+ "as_of": "2026-10-31",
+ "layers": {
+  "bronze_order_lines": 50460,
+  "silver_order_lines": 49861,
+  "silver_customers": 9628,
+  "silver_address_history": 9958,
+  "silver_products": 60,
+  "quarantine": 199
+ },
+ "gold_rows": {
+  "dim_date": 2191,
+  "dim_customer": 9959,
+  "dim_product": 61,
+  "dim_geography": 39,
+  "dim_channel": 3,
+  "fact_sales": 49861,
+  "fact_order_fulfillment": 29181
+ },
+ "rules": [
+  {
+   "rule": "DEDUP_EXACT",
+   "detail": "Lignes strictement identiques (rejeu de fichier)",
+   "rows": 400,
+   "amount": 55458.03,
+   "action": "dédoublonné"
+  },
+  {
+   "rule": "DATE_FORMAT",
+   "detail": "Dates au format JJ/MM/AAAA converties en ISO",
+   "rows": 300,
+   "amount": null,
+   "action": "corrigé"
+  },
+  {
+   "rule": "DECIMAL_COMMA",
+   "detail": "Prix saisis avec virgule décimale",
+   "rows": 200,
+   "amount": null,
+   "action": "corrigé"
+  },
+  {
+   "rule": "DISCOUNT_SCALE",
+   "detail": "Remise saisie en pourcentage (15 → 0,15)",
+   "rows": 48,
+   "amount": null,
+   "action": "corrigé"
+  },
+  {
+   "rule": "CHANNEL_NORMALIZE",
+   "detail": "Casse et espaces du canal de vente",
+   "rows": 2002,
+   "amount": null,
+   "action": "corrigé"
+  },
+  {
+   "rule": "UNKNOWN_CUSTOMER",
+   "detail": "customer_id NULL → membre 'Inconnu' (-1 en gold)",
+   "rows": 50,
+   "amount": 7290.49,
+   "action": "rattaché"
+  },
+  {
+   "rule": "QTY_NON_POSITIVE",
+   "detail": "Quantité ≤ 0 (erreur de saisie, signe)",
+   "rows": 75,
+   "amount": 8639.98,
+   "action": "quarantaine"
+  },
+  {
+   "rule": "ORPHAN_PRODUCT",
+   "detail": "product_ref absent du référentiel PIM",
+   "rows": 124,
+   "amount": 17774.37,
+   "action": "quarantaine"
+  },
+  {
+   "rule": "SEGMENT_NORMALIZE",
+   "detail": "Libellés de segment (casse)",
+   "rows": 287,
+   "amount": null,
+   "action": "corrigé"
+  },
+  {
+   "rule": "RGPD_PSEUDONYMIZE",
+   "detail": "E-mail remplacé par un hash salé (donnée directement identifiante retirée)",
+   "rows": 9628,
+   "amount": null,
+   "action": "pseudonymisé"
+  },
+  {
+   "rule": "REGION_FROM_POSTCODE",
+   "detail": "Région manquante déduite du code postal",
+   "rows": 119,
+   "amount": null,
+   "action": "corrigé"
+  }
+ ],
+ "durations": {
+  "silver_s": 0.5,
+  "gold_s": 0.94,
+  "dq_s": 0.38
+ },
+ "dq": {
+  "total": 39,
+  "passed": 36,
+  "warnings": 3,
+  "failed": 0
+ }
+}

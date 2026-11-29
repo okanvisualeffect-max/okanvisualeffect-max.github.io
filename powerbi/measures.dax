@@ -1,0 +1,154 @@
+// ═══════════════════════════════════════════════════════════════════════════
+//  Modèle sémantique « Maison Orion — Retail Analytics 360 »
+//  Table de mesures dédiée : _Mesures   ·   Table de dates marquée : dim_date[date]
+//  Convention : [Mesure de base] → [Variante temporelle] → [Indicateur de présentation]
+//  NB : ces mesures n'ont pas été exécutées dans Power BI Desktop depuis cet environnement ;
+//       leur logique est alignée sur les requêtes SQL et agrégats Python du pipeline (etl/).
+// ═══════════════════════════════════════════════════════════════════════════
+
+// ## 1. Mesures de base (additives)
+
+Chiffre d'affaires = SUM ( fact_sales[net_revenue] )
+
+Coût d'achat = SUM ( fact_sales[cost_amount] )
+
+Marge brute = [Chiffre d'affaires] - [Coût d'achat]
+
+Taux de marge % = DIVIDE ( [Marge brute], [Chiffre d'affaires] )
+
+Quantités vendues = SUM ( fact_sales[quantity] )
+
+Nb commandes = DISTINCTCOUNT ( fact_sales[order_id] )
+
+Panier moyen = DIVIDE ( [Chiffre d'affaires], [Nb commandes] )
+
+Taux de remise % = DIVIDE ( SUM ( fact_sales[discount_amount] ), SUM ( fact_sales[gross_amount] ) )
+
+Taux de retour % = DIVIDE ( SUM ( fact_sales[returned_revenue] ), [Chiffre d'affaires] )
+
+// Compte les clients (clé naturelle) ayant au moins une vente dans le contexte courant.
+// customer_id ≠ customer_key : la dimension SCD2 a plusieurs lignes par client.
+Clients actifs =
+CALCULATE ( DISTINCTCOUNT ( dim_customer[customer_id] ), fact_sales, dim_customer[customer_key] <> -1 )
+
+// ## 2. Intelligence temporelle
+
+// Dernière date présente dans les ventes, indépendamment de tout filtre → sert de borne de comparaison.
+Date dernière vente =
+VAR k = CALCULATE ( MAX ( fact_sales[date_key] ), REMOVEFILTERS () )
+RETURN DATE ( INT ( k / 10000 ), MOD ( INT ( k / 100 ), 100 ), MOD ( k, 100 ) )
+
+CA YTD = TOTALYTD ( [Chiffre d'affaires], dim_date[date] )
+
+// N-1 « comparable » : on n'oppose pas 10 mois de 2026 à 12 mois de 2025.
+CA N-1 =
+VAR _limite = EDATE ( [Date dernière vente], -12 )
+RETURN
+    CALCULATE (
+        [Chiffre d'affaires],
+        SAMEPERIODLASTYEAR ( dim_date[date] ),
+        dim_date[date] <= _limite
+    )
+
+Variation A/A % = DIVIDE ( [Chiffre d'affaires] - [CA N-1], [CA N-1] )
+
+Variation A/A (€) = [Chiffre d'affaires] - [CA N-1]
+
+CA 3 mois glissants =
+CALCULATE (
+    [Chiffre d'affaires],
+    DATESINPERIOD ( dim_date[date], MAX ( dim_date[date] ), -3, MONTH )
+)
+
+// Rôles multiples de la dimension date : relation inactive activée à la demande.
+CA par date d'expédition =
+CALCULATE (
+    [Chiffre d'affaires],
+    USERELATIONSHIP ( fact_sales[ship_date_key], dim_date[date_key] )
+)
+
+// ## 3. Analyse produit : Pareto / ABC
+
+Rang produit =
+RANKX ( ALLSELECTED ( dim_product[product_name] ), [Chiffre d'affaires], , DESC, DENSE )
+
+// Part cumulée du CA des produits dont le CA est ≥ au produit courant.
+Part cumulée % =
+VAR _ca     = [Chiffre d'affaires]
+VAR _produits = ALLSELECTED ( dim_product[product_name] )
+VAR _cumul  = CALCULATE ( [Chiffre d'affaires], FILTER ( _produits, [Chiffre d'affaires] >= _ca ) )
+VAR _total  = CALCULATE ( [Chiffre d'affaires], ALLSELECTED ( dim_product ) )
+RETURN DIVIDE ( _cumul, _total )
+
+Classe ABC =
+SWITCH ( TRUE (), [Part cumulée %] <= 0.80, "A", [Part cumulée %] <= 0.95, "B", "C" )
+
+// ## 4. Clients : cohortes et RFM
+
+// Colonne calculée sur fact_sales (ancienneté du client au moment de l'achat, en mois).
+// Mois depuis acquisition =
+//     VAR _coh = RELATED ( dim_customer[cohort] )
+//     RETURN IF ( _coh = "Historique" || _coh = "N/A", BLANK (),
+//         DATEDIFF ( DATEVALUE ( _coh & "-01" ), RELATED ( dim_date[date] ), MONTH ) )
+
+Taille de cohorte =
+CALCULATE (
+    [Clients actifs],
+    REMOVEFILTERS ( fact_sales[Mois depuis acquisition] ),
+    fact_sales[Mois depuis acquisition] = 0
+)
+
+Rétention % = DIVIDE ( [Clients actifs], [Taille de cohorte] )
+
+// Table calculée RFM (rafraîchie avec le modèle)
+Clients RFM =
+VAR _ref = [Date dernière vente]
+RETURN
+ADDCOLUMNS (
+    FILTER ( VALUES ( dim_customer[customer_id] ), dim_customer[customer_id] <> "C_UNKNOWN" ),
+    "Récence (j)", DATEDIFF ( CALCULATE ( MAX ( dim_date[date] ), fact_sales ), _ref, DAY ),
+    "Fréquence",   CALCULATE ( DISTINCTCOUNT ( fact_sales[order_id] ) ),
+    "Montant",     CALCULATE ( [Chiffre d'affaires] )
+)
+
+// ## 5. Opérations et qualité de service (snapshot cumulatif)
+
+Commandes livrées = COUNTROWS ( fact_order_fulfillment )
+
+Commandes en retard = SUM ( fact_order_fulfillment[is_late] )
+
+Taux de livraison à l'heure % =
+VAR _expediees = CALCULATE ( COUNTROWS ( fact_order_fulfillment ), dim_channel[channel_name] <> "Magasin" )
+RETURN DIVIDE ( _expediees - [Commandes en retard], _expediees )
+
+Délai moyen (j) =
+CALCULATE ( AVERAGE ( fact_order_fulfillment[lead_days] ), dim_channel[channel_name] <> "Magasin" )
+
+// ## 6. Présentation : titres dynamiques et mise en forme conditionnelle
+
+Titre dynamique =
+"CA " & FORMAT ( [Chiffre d'affaires] / 1000000, "0.00" ) & " M€ · "
+    & FORMAT ( [Variation A/A %], "+0.0 %;-0.0 %" ) & " vs N-1"
+
+Couleur variation =
+SWITCH ( TRUE (), [Variation A/A %] >= 0.05, "#2E9E6B", [Variation A/A %] <= -0.05, "#D64545", "#8A8F98" )
+
+Flèche variation = IF ( [Variation A/A %] >= 0, "▲", "▼" )
+
+// ## 7. Sécurité au niveau des lignes (RLS dynamique)
+// Rôle « Responsable régional » — filtre de table appliqué sur dim_geography :
+//
+//   [region] = LOOKUPVALUE ( security_map[region], security_map[email], USERPRINCIPALNAME () )
+//   || LOOKUPVALUE ( security_map[region], security_map[email], USERPRINCIPALNAME () ) = "*"
+//
+// Rôle « Direction » : aucun filtre. Test : « Afficher en tant que » dans Power BI Desktop / Service.
+
+// ## 8. Groupe de calcul « Intelligence temporelle » (Tabular Editor)
+// Éléments de calcul (une seule définition, appliquée à toutes les mesures) :
+//
+//   Actuel : SELECTEDMEASURE ()
+//   N-1    : CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dim_date[date] ) )
+//   YTD    : CALCULATE ( SELECTEDMEASURE (), DATESYTD ( dim_date[date] ) )
+//   Var %  : VAR _a = SELECTEDMEASURE ()
+//            VAR _p = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( dim_date[date] ) )
+//            RETURN DIVIDE ( _a - _p, _p )

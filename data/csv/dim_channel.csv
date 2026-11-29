@@ -1,0 +1,4 @@
+channel_key,channel_name,is_digital,fulfillment_mode
+1,Web,1,Livraison
+2,Magasin,0,Retrait magasin
+3,Marketplace,1,Livraison

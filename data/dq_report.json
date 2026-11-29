@@ -1,0 +1,400 @@
+{
+ "generated_at": "2026-10-31",
+ "total": 39,
+ "passed": 36,
+ "warnings": 3,
+ "failed": 0,
+ "tests": [
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "unique(sales_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "fact_sales.sales_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "not_null(sales_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "fact_sales.sales_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "unique(customer_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 9959,
+   "detail": "dim_customer.customer_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "not_null(customer_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 9959,
+   "detail": "dim_customer.customer_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_product",
+   "test": "unique(product_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 61,
+   "detail": "dim_product.product_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_product",
+   "test": "not_null(product_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 61,
+   "detail": "dim_product.product_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_geography",
+   "test": "unique(geography_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 39,
+   "detail": "dim_geography.geography_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_geography",
+   "test": "not_null(geography_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 39,
+   "detail": "dim_geography.geography_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_channel",
+   "test": "unique(channel_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 3,
+   "detail": "dim_channel.channel_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_channel",
+   "test": "not_null(channel_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 3,
+   "detail": "dim_channel.channel_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_date",
+   "test": "unique(date_key)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 2191,
+   "detail": "dim_date.date_key sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_date",
+   "test": "not_null(date_key)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 2191,
+   "detail": "dim_date.date_key toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_order_fulfillment",
+   "test": "unique(order_id)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 29181,
+   "detail": "fact_order_fulfillment.order_id sans doublon"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_order_fulfillment",
+   "test": "not_null(order_id)",
+   "kind": "not_null",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 29181,
+   "detail": "fact_order_fulfillment.order_id toujours renseigné"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "unique(order_id, line_no)",
+   "kind": "unique",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Grain respecté : 1 ligne par ligne de commande"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(date_key → dim_date.date_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.date_key existent dans dim_date"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(ship_date_key → dim_date.date_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.ship_date_key existent dans dim_date"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(delivered_date_key → dim_date.date_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.delivered_date_key existent dans dim_date"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(customer_key → dim_customer.customer_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.customer_key existent dans dim_customer"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(product_key → dim_product.product_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.product_key existent dans dim_product"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(geography_key → dim_geography.geography_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.geography_key existent dans dim_geography"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "relationships(channel_key → dim_channel.channel_key)",
+   "kind": "relationships",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Toutes les clés étrangères de fact_sales.channel_key existent dans dim_channel"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_channel",
+   "test": "accepted_values(channel_name)",
+   "kind": "accepted_values",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 3,
+   "detail": "Canaux ∈ {Web, Magasin, Marketplace}"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "accepted_values(segment)",
+   "kind": "accepted_values",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 9959,
+   "detail": "Segments ∈ {Fidèle, Occasionnel, B2B, Inconnu}"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "range(quantity ≥ 1)",
+   "kind": "accepted_range",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Aucune quantité nulle ou négative"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "range(net_revenue ≥ 0)",
+   "kind": "accepted_range",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Aucun CA négatif"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "range(0 ≤ discount ≤ 60 %)",
+   "kind": "accepted_range",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Remise cohérente avec la politique commerciale"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "range(taux de marge ≥ −20 %)",
+   "kind": "business_rule",
+   "status": "warn",
+   "failing_rows": 164,
+   "checked_rows": 49861,
+   "detail": "Pas de vente à perte massive (remise > marge)"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "expression(net = brut − remise)",
+   "kind": "expression",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Cohérence arithmétique des mesures"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "expression(date_key ≤ ship ≤ delivered)",
+   "kind": "expression",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Ordre chronologique des jalons"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "scd2(continuité des périodes)",
+   "kind": "scd2",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 9958,
+   "detail": "valid_to + 1 jour = valid_from de la version suivante"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "scd2(1 seule version courante)",
+   "kind": "scd2",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 9628,
+   "detail": "Exactement une version is_current = 1 par client"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "scd2(fait ∈ période de la version)",
+   "kind": "scd2",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49811,
+   "detail": "Chaque vente pointe la version client valide le jour de la commande (point-in-time correct)"
+  },
+  {
+   "layer": "silver",
+   "table": "order_lines",
+   "test": "reconciliation(bronze = silver + rejets)",
+   "kind": "reconciliation",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 50460,
+   "detail": "Écart de réconciliation brut bronze → silver : +0.00 €"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "reconciliation(silver = gold)",
+   "kind": "reconciliation",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Écart de réconciliation CA brut silver → gold : +0.00 €"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "volume(lignes silver = lignes gold)",
+   "kind": "volume",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": 49861,
+   "detail": "Aucune ligne perdue en chargement"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "freshness(≤ 7 jours)",
+   "kind": "freshness",
+   "status": "pass",
+   "failing_rows": 0,
+   "checked_rows": null,
+   "detail": "Dernière commande : 25/10/2026 · retard de 6 j vs date de référence"
+  },
+  {
+   "layer": "gold",
+   "table": "fact_sales",
+   "test": "anomaly(CA quotidien > 3σ)",
+   "kind": "anomaly",
+   "status": "warn",
+   "failing_rows": 4,
+   "checked_rows": 1029,
+   "detail": "Jours dont le CA s'écarte de plus de 3σ de la moyenne mobile 28 j (Black Friday, soldes… à qualifier)"
+  },
+  {
+   "layer": "gold",
+   "table": "dim_customer",
+   "test": "orphan(clients sans commande)",
+   "kind": "orphan",
+   "status": "warn",
+   "failing_rows": 1479,
+   "checked_rows": 9629,
+   "detail": "Clients CRM sans aucune commande sur la période (dormants, à suivre en gouvernance)"
+  }
+ ],
+ "duration_s": 0.38
+}

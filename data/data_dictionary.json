@@ -1,0 +1,497 @@
+[
+ {
+  "name": "fact_sales",
+  "kind": "fact",
+  "grain": "1 ligne de commande (order_id × line_no)",
+  "description": "Table de faits transactionnelle : une ligne par ligne de commande vendue. Mesures additives.",
+  "columns": [
+   {
+    "name": "sales_key",
+    "type": "BIGINT",
+    "role": "PK",
+    "desc": "Clé de substitution de la ligne de fait"
+   },
+   {
+    "name": "order_id",
+    "type": "VARCHAR",
+    "role": "DD",
+    "desc": "N° de commande (dimension dégénérée)"
+   },
+   {
+    "name": "line_no",
+    "type": "SMALLINT",
+    "role": "DD",
+    "desc": "N° de ligne dans la commande"
+   },
+   {
+    "name": "date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date (date de commande, AAAAMMJJ)"
+   },
+   {
+    "name": "ship_date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date (rôle : date d'expédition) — role-playing dimension"
+   },
+   {
+    "name": "delivered_date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date (rôle : date de livraison)"
+   },
+   {
+    "name": "customer_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_customer : version SCD2 valide à la date de commande"
+   },
+   {
+    "name": "product_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_product"
+   },
+   {
+    "name": "geography_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_geography : ville de livraison à la date de commande"
+   },
+   {
+    "name": "channel_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_channel"
+   },
+   {
+    "name": "quantity",
+    "type": "INT",
+    "role": "M",
+    "desc": "Quantités vendues (additif)"
+   },
+   {
+    "name": "gross_amount",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "CA brut = quantité × prix unitaire (additif)"
+   },
+   {
+    "name": "discount_amount",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "Remise accordée (additif)"
+   },
+   {
+    "name": "net_revenue",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "CA net = brut − remise (additif)"
+   },
+   {
+    "name": "cost_amount",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "Coût d'achat = quantité × coût unitaire (additif)"
+   },
+   {
+    "name": "gross_margin",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "Marge brute = CA net − coût (additif)"
+   },
+   {
+    "name": "is_returned",
+    "type": "TINYINT",
+    "role": "M",
+    "desc": "1 si la ligne a été retournée (semi-additif : compter)"
+   },
+   {
+    "name": "returned_revenue",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "CA net retourné (additif)"
+   }
+  ],
+  "rows": 49861
+ },
+ {
+  "name": "fact_order_fulfillment",
+  "kind": "fact",
+  "grain": "1 commande (snapshot cumulatif)",
+  "description": "Faits à snapshot cumulatif : la ligne est MISE À JOUR au fil du cycle commande → expédition → livraison.",
+  "columns": [
+   {
+    "name": "order_id",
+    "type": "VARCHAR",
+    "role": "PK",
+    "desc": "N° de commande"
+   },
+   {
+    "name": "order_date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date : jalon 1, commande"
+   },
+   {
+    "name": "ship_date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date : jalon 2, expédition"
+   },
+   {
+    "name": "delivered_date_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_date : jalon 3, livraison"
+   },
+   {
+    "name": "customer_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_customer"
+   },
+   {
+    "name": "channel_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_channel"
+   },
+   {
+    "name": "geography_key",
+    "type": "INT",
+    "role": "FK",
+    "desc": "→ dim_geography"
+   },
+   {
+    "name": "line_count",
+    "type": "SMALLINT",
+    "role": "M",
+    "desc": "Nombre de lignes"
+   },
+   {
+    "name": "order_net_revenue",
+    "type": "DECIMAL(12,2)",
+    "role": "M",
+    "desc": "CA net de la commande"
+   },
+   {
+    "name": "promised_days",
+    "type": "SMALLINT",
+    "role": "M",
+    "desc": "Délai promis (jours)"
+   },
+   {
+    "name": "lead_days",
+    "type": "SMALLINT",
+    "role": "M",
+    "desc": "Délai réel commande → livraison (jours)"
+   },
+   {
+    "name": "is_late",
+    "type": "TINYINT",
+    "role": "M",
+    "desc": "1 si livré après le délai promis"
+   }
+  ],
+  "rows": 29181
+ },
+ {
+  "name": "dim_date",
+  "kind": "dim",
+  "grain": "1 jour",
+  "description": "Dimension calendrier française (jours fériés, soldes, Black Friday). Générée une fois, jamais chargée depuis les sources.",
+  "columns": [
+   {
+    "name": "date_key",
+    "type": "INT",
+    "role": "PK",
+    "desc": "Clé intelligente AAAAMMJJ"
+   },
+   {
+    "name": "date",
+    "type": "DATE",
+    "role": "NK",
+    "desc": "Date calendaire"
+   },
+   {
+    "name": "year",
+    "type": "SMALLINT",
+    "role": "A",
+    "desc": "Année"
+   },
+   {
+    "name": "quarter",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Trimestre"
+   },
+   {
+    "name": "month_no",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "N° du mois"
+   },
+   {
+    "name": "month_name",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Nom du mois (FR)"
+   },
+   {
+    "name": "year_month",
+    "type": "CHAR(7)",
+    "role": "A",
+    "desc": "AAAA-MM (tri chronologique)"
+   },
+   {
+    "name": "iso_week",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Semaine ISO"
+   },
+   {
+    "name": "day_name",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Jour de la semaine (FR)"
+   },
+   {
+    "name": "is_weekend",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Samedi / dimanche"
+   },
+   {
+    "name": "is_holiday_fr",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Jour férié en France"
+   },
+   {
+    "name": "is_sales_period",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Période de soldes réglementée"
+   },
+   {
+    "name": "is_black_friday",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Black Friday"
+   }
+  ],
+  "rows": 2191
+ },
+ {
+  "name": "dim_customer",
+  "kind": "dim",
+  "grain": "1 version de client (SCD type 2)",
+  "description": "Dimension client historisée : un déménagement crée une nouvelle ligne, l'ancienne est fermée.",
+  "columns": [
+   {
+    "name": "customer_key",
+    "type": "INT",
+    "role": "PK",
+    "desc": "Clé de substitution de la VERSION"
+   },
+   {
+    "name": "customer_id",
+    "type": "VARCHAR",
+    "role": "NK",
+    "desc": "Clé naturelle CRM (stable entre versions)"
+   },
+   {
+    "name": "segment",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Fidèle · Occasionnel · B2B"
+   },
+   {
+    "name": "acquisition_date",
+    "type": "DATE",
+    "role": "A",
+    "desc": "Date de création du client"
+   },
+   {
+    "name": "cohort",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Mois d'acquisition (nouveaux clients) ou « Historique »"
+   },
+   {
+    "name": "email_hash",
+    "type": "CHAR(24)",
+    "role": "A",
+    "desc": "E-mail pseudonymisé (RGPD)"
+   },
+   {
+    "name": "city",
+    "type": "VARCHAR",
+    "role": "SCD",
+    "desc": "Ville (attribut historisé)"
+   },
+   {
+    "name": "region",
+    "type": "VARCHAR",
+    "role": "SCD",
+    "desc": "Région (attribut historisé)"
+   },
+   {
+    "name": "valid_from",
+    "type": "DATE",
+    "role": "SCD",
+    "desc": "Début de validité de la version"
+   },
+   {
+    "name": "valid_to",
+    "type": "DATE",
+    "role": "SCD",
+    "desc": "Fin de validité (9999-12-31 si courante)"
+   },
+   {
+    "name": "is_current",
+    "type": "TINYINT",
+    "role": "SCD",
+    "desc": "1 pour la version courante"
+   },
+   {
+    "name": "version_no",
+    "type": "SMALLINT",
+    "role": "SCD",
+    "desc": "N° de version"
+   }
+  ],
+  "rows": 9959
+ },
+ {
+  "name": "dim_product",
+  "kind": "dim",
+  "grain": "1 produit",
+  "description": "Référentiel produit (PIM) avec hiérarchie catégorie → produit.",
+  "columns": [
+   {
+    "name": "product_key",
+    "type": "INT",
+    "role": "PK",
+    "desc": "Clé de substitution"
+   },
+   {
+    "name": "product_id",
+    "type": "VARCHAR",
+    "role": "NK",
+    "desc": "SKU"
+   },
+   {
+    "name": "product_name",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Libellé"
+   },
+   {
+    "name": "brand",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Marque"
+   },
+   {
+    "name": "category",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Catégorie"
+   },
+   {
+    "name": "price_band",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Tranche de prix"
+   },
+   {
+    "name": "list_price",
+    "type": "DECIMAL(10,2)",
+    "role": "A",
+    "desc": "Prix catalogue (base)"
+   },
+   {
+    "name": "std_cost",
+    "type": "DECIMAL(10,2)",
+    "role": "A",
+    "desc": "Coût standard (base)"
+   }
+  ],
+  "rows": 61
+ },
+ {
+  "name": "dim_geography",
+  "kind": "dim",
+  "grain": "1 ville",
+  "description": "Hiérarchie géographique ville → département → région → pays.",
+  "columns": [
+   {
+    "name": "geography_key",
+    "type": "INT",
+    "role": "PK",
+    "desc": "Clé de substitution"
+   },
+   {
+    "name": "city",
+    "type": "VARCHAR",
+    "role": "NK",
+    "desc": "Ville"
+   },
+   {
+    "name": "department_code",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Code département"
+   },
+   {
+    "name": "region",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Région"
+   },
+   {
+    "name": "country",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Pays"
+   }
+  ],
+  "rows": 39
+ },
+ {
+  "name": "dim_channel",
+  "kind": "dim",
+  "grain": "1 canal",
+  "description": "Canal de vente.",
+  "columns": [
+   {
+    "name": "channel_key",
+    "type": "INT",
+    "role": "PK",
+    "desc": "Clé de substitution"
+   },
+   {
+    "name": "channel_name",
+    "type": "VARCHAR",
+    "role": "NK",
+    "desc": "Web · Magasin · Marketplace"
+   },
+   {
+    "name": "is_digital",
+    "type": "TINYINT",
+    "role": "A",
+    "desc": "Canal digital"
+   },
+   {
+    "name": "fulfillment_mode",
+    "type": "VARCHAR",
+    "role": "A",
+    "desc": "Livraison ou retrait magasin"
+   }
+  ],
+  "rows": 3
+ }
+]
