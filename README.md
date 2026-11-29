@@ -35,11 +35,10 @@ python -m http.server 8000        # puis http://localhost:8000
 Les éléments à remplacer sont surlignés en jaune sur le site (classe `.ph`) :
 `grep -n 'class="[^"]*ph' *.html`. Ajustez aussi honnêtement les niveaux de compétences et la liste d'outils.
 
-## Publier sur GitHub Pages
+## Publication
 
-1. Pousser ce dossier sur la branche `main` d'un dépôt (ex. `okanvisualeffect-max.github.io` pour une URL racine).
-2. Settings → Pages → Source : **GitHub Actions** (le workflow `.github/workflows/pages.yml` déploie le site).
-3. Le site est en ligne à `https://okanvisualeffect-max.github.io/` (ou `/<nom-du-dépôt>/`).
+Le site est servi par GitHub Pages depuis la branche `main` (racine) : Settings → Pages → *Deploy from a branch*.
+Tout `git push` sur `main` met le site à jour en une minute environ. Le fichier `.nojekyll` désactive le traitement Jekyll.
 
 ## Construire le vrai .pbix
 
