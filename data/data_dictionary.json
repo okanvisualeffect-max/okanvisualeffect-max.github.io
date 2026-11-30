@@ -33,7 +33,7 @@
     "name": "ship_date_key",
     "type": "INT",
     "role": "FK",
-    "desc": "→ dim_date (rôle : date d'expédition) — role-playing dimension"
+    "desc": "→ dim_date (rôle : date d'expédition) : role-playing dimension"
    },
    {
     "name": "delivered_date_key",

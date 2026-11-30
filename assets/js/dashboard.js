@@ -1,4 +1,4 @@
-/* Rapport interactif « Retail Analytics 360 » — 5 pages, filtrage croisé, RLS simulée, prévision.
+/* Rapport interactif « Retail Analytics 360 » : 5 pages, filtrage croisé, RLS simulée, prévision.
    Toutes les valeurs proviennent des agrégats exportés par le pipeline (data/agg_*.json, couche gold). */
 (function () {
   const { loadJSON, fmt } = OR, { h } = Viz;
@@ -9,7 +9,7 @@
   const st = { year: 2026, region: null, channel: null, cat: null, seg: null, page: 0, role: "dir" };
   const tableMode = new Set();
   const DIMROW = { region: 1, cat: 2, channel: 3, seg: 4 };
-  const RLS_ROLES = [["dir", "Direction — toutes les régions"], ["reg:3", "Responsable régional · Occitanie"], ["reg:9", "Responsable régional · Bretagne"], ["reg:12", "Responsable régional · Corse"]];
+  const RLS_ROLES = [["dir", "Direction : toutes les régions"], ["reg:3", "Responsable régional · Occitanie"], ["reg:9", "Responsable régional · Bretagne"], ["reg:12", "Responsable régional · Corse"]];
 
   /* ── Moteur d'agrégation (équivalent d'un contexte de filtre DAX) ─────── */
   const acc = () => ({ rev: 0, cost: 0, qty: 0, ord: 0, ret: 0, shp: 0, lat: 0, disc: 0 });
@@ -35,8 +35,8 @@
   const margin = (t) => (t.rev ? (t.rev - t.cost) / t.rev : 0), aov = (t) => (t.ord ? t.rev / t.ord : 0), retRate = (t) => (t.rev ? t.ret / t.rev : 0), onTime = (t) => (t.shp ? 1 - t.lat / t.shp : 1);
   const monthly = (ignore) => { const g = scan([0, LAST], ignore, (r) => r[0]); return Array.from({ length: NM }, (_, m) => g.get(m) || acc()); };
   const cur = () => range(st.year), py = () => pyRange(st.year);
-  const periodLabel = () => (st.year === "all" ? "janv. 2024 – oct. 2026" : st.year === 2026 ? "janv.–oct. 2026" : "" + st.year);
-  const pyLabel = () => (st.year === 2026 ? "vs janv.–oct. 2025" : st.year === 2025 ? "vs 2024" : "");
+  const periodLabel = () => (st.year === "all" ? "janv. 2024 à oct. 2026" : st.year === 2026 ? "janv. à oct. 2026" : "" + st.year);
+  const pyLabel = () => (st.year === 2026 ? "vs janv. à oct. 2025" : st.year === 2025 ? "vs 2024" : "");
 
   /* ── Composants ───────────────────────────────────────────────────────── */
   function vis({ title, sub, cls = "c6", body, table, extra }) {
@@ -59,7 +59,7 @@
   }
   function kpi({ label, value, delta, goodUp = true, deltaTxt, hero, sparkVals, cls = "c3", plain }) {
     if (plain) return h("div", { class: "vis kpi " + cls }, [h("div", { class: "lbl", text: label }), h("div", { class: "val", text: value })]);
-    let d = h("span", { class: "delta flat", text: "— pas de période de comparaison" });
+    let d = h("span", { class: "delta flat", text: "pas de période de comparaison" });
     if (delta != null && isFinite(delta)) { const good = goodUp ? delta >= 0 : delta <= 0; d = h("span", { class: "delta " + (Math.abs(delta) < 0.0005 ? "flat" : good ? "good" : "bad"), text: (/^[+−-]/.test(deltaTxt(delta)) ? "" : delta >= 0 ? "+" : "−") + deltaTxt(delta) }); }
     const el = h("div", { class: "vis kpi " + cls + (hero ? " hero-kpi" : "") }, [h("div", { class: "lbl", text: label }), h("div", { class: "val", text: value }), h("div", {}, [d, h("span", { class: "muted", style: "font-size:12px", text: pyLabel() ? "  " + pyLabel() : "" })])]);
     if (sparkVals && sparkVals.length > 2) { const sp = h("div", { class: "spark" }); el.append(sp); Viz.spark(sp, sparkVals); }
@@ -138,7 +138,7 @@
           const c0 = Viz.theme().s[0];
           series = [{ name: "" + y, short: "" + y, color: c0, values: Array.from({ length: 12 }, (_, k) => (a + k <= b ? mon[a + k].rev : null)), area: true }];
           if (pr) series.unshift({ name: y - 1 + " (N-1)", short: y - 1 + "", color: Viz.theme().muted, values: Array.from({ length: 12 }, (_, k) => mon[pr[0] + k].rev) });
-          if (y === 2026 && fc) { const o = mon[33].rev; series.push({ name: "Prévision nov.–déc.", short: "Prévision", color: c0, values: [...Array(9).fill(null), o, fc[0].f, fc[1].f], dashed: true, band: [[...Array(9).fill(null), o, fc[0].lo, fc[1].lo], [...Array(9).fill(null), o, fc[0].hi, fc[1].hi]] }); }
+          if (y === 2026 && fc) { const o = mon[33].rev; series.push({ name: "Prévision nov. et déc.", short: "Prévision", color: c0, values: [...Array(9).fill(null), o, fc[0].f, fc[1].f], dashed: true, band: [[...Array(9).fill(null), o, fc[0].lo, fc[1].lo], [...Array(9).fill(null), o, fc[0].hi, fc[1].hi]] }); }
         }
         Viz.line(el, { x, series, fmt: fmt.eurK, xTick, xFull, height: 250, aria: "Évolution mensuelle du CA" });
       },
@@ -229,7 +229,7 @@
     const SHC = {"Électronique":"Électro.","Maison & Déco":"Maison","Mode":"Mode","Sport & Outdoor":"Sport","Beauté & Santé":"Beauté","Jeux & Loisirs":"Jeux"};
     const steps = M.categories.map((c, i) => ({ label: c, short: SHC[c], full: c, value: (b.get(i) || acc()).rev - (a.get(i) || acc()).rev })).sort((x, y) => Math.abs(y.value) - Math.abs(x.value));
     const ta = [...a.values()].reduce((s, x) => s + x.rev, 0), tb = [...b.values()].reduce((s, x) => s + x.rev, 0);
-    return [{ label: st.year === 2026 ? "CA N-1 (janv.–oct.)" : "CA " + (st.year - 1), short: "N-1", value: ta, total: true }, ...steps, { label: "CA " + st.year, short: "" + st.year, value: tb, total: true }];
+    return [{ label: st.year === 2026 ? "CA N-1 (janv. à oct.)" : "CA " + (st.year - 1), short: "N-1", value: ta, total: true }, ...steps, { label: "CA " + st.year, short: "" + st.year, value: tb, total: true }];
   }
   function regGrowth() {
     const a = scan(py(), ["region"], (r) => r[1]), b = scan(cur(), ["region"], (r) => r[1]), out = [];
@@ -251,9 +251,9 @@
           const tot = gr.get(r) || acc(), lock = rls() != null && rls() !== r;
           const th = h("td", { text: regName(r), style: "cursor:pointer;font-weight:" + (st.region === r ? 700 : 500) + (st.region === r ? ";box-shadow:inset 3px 0 var(--s1)" : ""), tabindex: 0 }); th.addEventListener("click", () => rls() == null && toggle("region", r));
           const tr = h("tr", { style: lock ? "opacity:.4" : "" }, [th]);
-          for (let c = 0; c < 6; c++) { const v = cell(r, c).rev, bg = v ? Viz.ramp(v / mx, T) : "transparent"; const td = h("td", { class: "cell", text: v ? fmt.eurK(v) : "—", style: `background:${bg};color:${v ? Viz.onFill(bg) : "var(--ink-3)"}` }); td.addEventListener("pointermove", (e) => v && Viz.Tip.show(e.clientX, e.clientY, { title: regName(r) + " · " + M.categories[c], rows: [{ key: bg, name: "CA net", value: fmt.eur(v) }, { key: bg, name: "Marge", value: fmt.pct(margin(cell(r, c))) }] })); td.addEventListener("pointerleave", Viz.Tip.hide); tr.append(td); }
+          for (let c = 0; c < 6; c++) { const v = cell(r, c).rev, bg = v ? Viz.ramp(v / mx, T) : "transparent"; const td = h("td", { class: "cell", text: v ? fmt.eurK(v) : "n/a", style: `background:${bg};color:${v ? Viz.onFill(bg) : "var(--ink-3)"}` }); td.addEventListener("pointermove", (e) => v && Viz.Tip.show(e.clientX, e.clientY, { title: regName(r) + " · " + M.categories[c], rows: [{ key: bg, name: "CA net", value: fmt.eur(v) }, { key: bg, name: "Marge", value: fmt.pct(margin(cell(r, c))) }] })); td.addEventListener("pointerleave", Viz.Tip.hide); tr.append(td); }
           const prev = gp && gp.get(r), gcol = prev && tot.rev ? tot.rev / prev.rev - 1 : null;
-          tr.append(h("td", { text: fmt.eurK(tot.rev), style: "font-weight:600" }), h("td", { text: tot.rev ? fmt.pct0(margin(tot)) : "—" }), h("td", { text: gcol != null ? fmt.signedPct(gcol) : "—" }));
+          tr.append(h("td", { text: fmt.eurK(tot.rev), style: "font-weight:600" }), h("td", { text: tot.rev ? fmt.pct0(margin(tot)) : "n/a" }), h("td", { text: gcol != null ? fmt.signedPct(gcol) : "n/a" }));
           tb.append(tr);
         }
         const ft = h("tr", { style: "font-weight:600" }, [h("td", { text: "Total" })]); M.categories.forEach((c, i) => ft.append(h("td", { text: fmt.eurK((gc.get(i) || acc()).rev) })));
@@ -281,9 +281,9 @@
     cv.append(
       kpi({ label: "Produits vendus", value: fmt.num(list.length) + " / " + M.products.length, plain: true, cls: "c3" }),
       kpi({ label: "Produits classe A (80 % du CA)", value: fmt.num(nA), plain: true, cls: "c3" }),
-      kpi({ label: "Produit n° 1", value: top ? top.name : "—", plain: true, cls: "c3" }),
+      kpi({ label: "Produit n° 1", value: top ? top.name : "n/a", plain: true, cls: "c3" }),
       kpi({ label: "Taux de marge moyen", value: fmt.pct(mAvg), plain: true, cls: "c3" }),
-      vis({ title: "Pareto — top 15 produits", sub: "CA net · part cumulée et classe ABC à droite · période " + periodLabel(), cls: "c7",
+      vis({ title: "Pareto : top 15 produits", sub: "CA net · part cumulée et classe ABC à droite · période " + periodLabel(), cls: "c7",
         table: () => ({ cols: ["Produit", "Catégorie", "CA net", "Part cumulée", "Classe"], rows: list.map((x) => [x.name, M.categories[x.cat], fmt.eur(x.rev), fmt.pct(x.cum), x.cls]) }),
         body: (el) => { if (!list.length) return empty(el, "Aucune vente."); Viz.barH(el, list.slice(0, 15).map((x) => ({ id: x.p, label: x.name, value: x.rev, x })), { fmt: fmt.eurK, sub: (d) => `Σ ${fmt.pct0(d.x.cum)} · ${d.x.cls}`, valueW: 140, labelW: 170, measure: "CA net", extra: (d) => [{ name: "Catégorie", value: M.categories[d.x.cat] }, { name: "Taux de marge", value: fmt.pct(d.x.m) }, { name: "Quantités", value: fmt.num(d.x.qty) }], aria: "Pareto des produits" }); el.append(h("p", { class: "note", text: "Pas de second axe : la part cumulée est lue en texte à côté de chaque barre." })); } }),
       vis({ title: "Rentabilité vs volume", sub: "Chaque point = un produit · survol pour le détail" + (st.cat != null ? " · catégorie sélectionnée mise en avant" : ""), cls: "c5",
@@ -329,8 +329,8 @@
     cv.append(kp,
       kpi({ label: "Commandes expédiées", value: fmt.num(T.shp), delta: Tp && dpct(T.shp, Tp.shp), deltaTxt: fmt.signedPct, cls: "c4" }),
       kpi({ label: "Taux de retour (CA retourné)", value: fmt.pct(retRate(T)), delta: Tp && retRate(T) - retRate(Tp), goodUp: false, deltaTxt: (d) => fmt.n1(Math.abs(d) * 100) + " pt", cls: "c4" }),
-      vis({ title: "Taux de retard de livraison par mois", sub: "Commandes livrées après le délai promis · pics en novembre–décembre", cls: "c8",
-        table: () => ({ cols: ["Mois", "Commandes expédiées", "En retard", "Taux"], rows: mon.map((x, i) => [M.months[i], fmt.num(x.shp), fmt.num(x.lat), x.shp ? fmt.pct(x.lat / x.shp) : "—"]) }),
+      vis({ title: "Taux de retard de livraison par mois", sub: "Commandes livrées après le délai promis · pics en novembre-décembre", cls: "c8",
+        table: () => ({ cols: ["Mois", "Commandes expédiées", "En retard", "Taux"], rows: mon.map((x, i) => [M.months[i], fmt.num(x.shp), fmt.num(x.lat), x.shp ? fmt.pct(x.lat / x.shp) : "n/a"]) }),
         body: (el) => Viz.line(el, { x: M.months.map((m) => MFR[+m.slice(5) - 1] + " " + m.slice(2, 4)), series: [{ name: "Taux de retard", short: "Retard", values: mon.map((x) => (x.shp ? x.lat / x.shp : null)), area: true }], fmt: fmt.pct, fmtAxis: fmt.pct0, xTick: (i) => (M.months[i].endsWith("-01") ? M.months[i].slice(0, 4) : ""), height: 230, aria: "Taux de retard mensuel" }) }),
       vis({ title: "Taux de retour par catégorie", sub: "CA retourné / CA net · clic pour filtrer", cls: "c4",
         table: () => { const g = scan(cur(), ["cat"], (r) => r[2]); return { cols: ["Catégorie", "Taux de retour"], rows: M.categories.map((c, i) => [c, fmt.pct(retRate(g.get(i) || acc()))]) }; },
@@ -346,7 +346,7 @@
       const L = PIPE.layers, d = DQ;
       el.append(h("div", { class: "lineage", style: "margin-bottom:14px" }, [["Bronze", L.bronze_order_lines, "lignes brutes"], ["Silver", L.silver_order_lines, "lignes valides"], ["Gold", PIPE.gold_rows.fact_sales, "lignes de faits"]].map(([a, n, s]) => h("div", {}, [h("small", { text: a }), h("b", { text: fmt.num(n) }), h("small", { text: s })]))));
       el.append(h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" }, [h("span", { class: "badge pass", text: d.passed + " tests réussis" }), h("span", { class: "badge warn", text: d.warnings + " alertes" }), h("span", { class: "badge " + (d.failed ? "fail" : "pass"), text: d.failed + " échec" + (d.failed > 1 ? "s" : "") })]));
-      const ul = h("ul", { style: "margin:0;padding-left:18px;color:var(--ink-2);font-size:13px" }); d.tests.filter((t) => t.status !== "pass").forEach((t) => ul.append(h("li", { text: `${t.table} · ${t.test} — ${fmt.num(t.failing_rows)} cas` }))); el.append(ul, h("p", { class: "note" }, [h("a", { href: "data-warehouse.html#qualite", text: "Détail des 39 tests →" })]));
+      const ul = h("ul", { style: "margin:0;padding-left:18px;color:var(--ink-2);font-size:13px" }); d.tests.filter((t) => t.status !== "pass").forEach((t) => ul.append(h("li", { text: `${t.table} · ${t.test} : ${fmt.num(t.failing_rows)} cas` }))); el.append(ul, h("p", { class: "note" }, [h("a", { href: "data-warehouse.html#qualite", text: "Détail des 39 tests →" })]));
     } });
   }
 

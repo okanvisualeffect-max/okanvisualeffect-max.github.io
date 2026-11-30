@@ -32,8 +32,8 @@
   loadJSON("data/data_dictionary.json").then((dict) => {
     Schema.render(document.getElementById("modelSchema"), document.getElementById("modelPanel"), dict);
     const rels = [
-      ["dim_date[date_key]", "fact_sales[date_key]", "1 → ∗", "Active", "Date de commande"], ["dim_date[date_key]", "fact_sales[ship_date_key]", "1 → ∗", "Inactive", "USERELATIONSHIP — rôle « expédition »"],
-      ["dim_date[date_key]", "fact_sales[delivered_date_key]", "1 → ∗", "Inactive", "USERELATIONSHIP — rôle « livraison »"], ["dim_customer[customer_key]", "fact_sales[customer_key]", "1 → ∗", "Active", "Clé de la version SCD2 valide à la commande"],
+      ["dim_date[date_key]", "fact_sales[date_key]", "1 → ∗", "Active", "Date de commande"], ["dim_date[date_key]", "fact_sales[ship_date_key]", "1 → ∗", "Inactive", "USERELATIONSHIP : rôle « expédition »"],
+      ["dim_date[date_key]", "fact_sales[delivered_date_key]", "1 → ∗", "Inactive", "USERELATIONSHIP : rôle « livraison »"], ["dim_customer[customer_key]", "fact_sales[customer_key]", "1 → ∗", "Active", "Clé de la version SCD2 valide à la commande"],
       ["dim_product[product_key]", "fact_sales[product_key]", "1 → ∗", "Active", ""], ["dim_geography[geography_key]", "fact_sales[geography_key]", "1 → ∗", "Active", "Ville de livraison à la date de commande"],
       ["dim_channel[channel_key]", "fact_sales[channel_key]", "1 → ∗", "Active", ""], ["Dimensions conformes", "fact_order_fulfillment[…]", "1 → ∗", "Active", "Même dimensions, snapshot cumulatif des commandes"],
     ];

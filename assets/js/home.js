@@ -28,5 +28,5 @@
     const mo = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
     const lab = (i) => mo[+meta.months[i].slice(5) - 1] + " " + meta.months[i].slice(2, 4);
     Viz.cols(document.getElementById("heroChart"), { values: monthly, x: meta.months, xTick: (i) => (meta.months[i].endsWith("-01") ? meta.months[i].slice(0, 4) : ""), xFull: lab, fmt: fmt.eurK, measure: "CA net", height: 130, highlight: (i) => i >= 22, aria: "CA net mensuel" });
-  }).catch(() => { document.getElementById("heroFig").textContent = "—"; });
+  }).catch(() => { document.getElementById("heroFig").textContent = "n/a"; });
 })();
