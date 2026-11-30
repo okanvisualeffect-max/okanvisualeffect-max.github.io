@@ -131,7 +131,7 @@
         g.append(svg("rect", { x: 0, y, width: W, height: rowH, fill: "transparent" }),
           svg("text", { x: lw, y: y + rowH / 2 + 4, "text-anchor": "end", "font-size": 12.5, fill: T.ink2 }, d.label.length > Math.floor(lw / 6.9) ? d.label.slice(0, Math.floor(lw / 6.9) - 1) + "…" : d.label),
           svg("path", { d: barPath(pos ? zero : zero - bw, y + (rowH - bar) / 2, bw, bar, 4, pos ? "right" : "left"), fill: col }),
-          svg("text", { x: pos ? zero + w + 8 : zero - w - 8, y: y + rowH / 2 + 4, "text-anchor": pos ? "start" : "end", "font-size": 12.5, "font-weight": 600, fill: T.ink }, (pos ? "▲ " : "▼ ") + o.fmt(d.value)));
+          svg("text", { x: pos ? zero + w + 8 : zero - w - 8, y: y + rowH / 2 + 4, "text-anchor": pos ? "start" : "end", "font-size": 12.5, "font-weight": 600, fill: T.ink }, o.fmt(d.value)));
         const tip = () => ({ title: d.label, rows: [{ key: col, name: o.measure || "Écart", value: o.fmt(d.value) }, ...(o.extra ? o.extra(d) : [])] });
         g.addEventListener("pointermove", (e) => Tip.show(e.clientX, e.clientY, tip())); g.addEventListener("pointerleave", Tip.hide);
         g.addEventListener("focus", () => Tip.at(g, tip())); g.addEventListener("blur", Tip.hide);
@@ -256,7 +256,7 @@
         const g = svg("g", { tabindex: 0, "aria-label": `${b.label} ${o.fmt(b.value)}` }, [
           svg("rect", { x: pad.l + i * band, y: pad.t, width: band, height: ih, fill: "transparent" }),
           svg("rect", { x, y: top, width: bw, height: Math.max(2, bot - top), rx: 3, fill: col })]);
-        const txt = b.total ? o.fmt(b.value) : (b.value >= 0 ? "▲ +" : "▼ −") + o.fmt(Math.abs(b.value));
+        const txt = b.total ? o.fmt(b.value) : (b.value >= 0 ? "+" : "−") + o.fmt(Math.abs(b.value));
         g.append(svg("text", { x: x + bw / 2, y: top - 6, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: T.ink }, txt));
         const tip = () => ({ title: b.full || b.label, rows: [{ key: col, name: b.total ? "Total" : "Variation", value: (b.total || b.value < 0 ? "" : "+") + o.fmt(b.value) }] });
         g.addEventListener("pointermove", (e) => Tip.show(e.clientX, e.clientY, tip())); g.addEventListener("pointerleave", Tip.hide); g.addEventListener("focus", () => Tip.at(g, tip())); g.addEventListener("blur", Tip.hide);

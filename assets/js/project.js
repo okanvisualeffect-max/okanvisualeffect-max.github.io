@@ -45,7 +45,7 @@
 
     /* ── Dataset ───────────────────────────────────────────────────────── */
     const dl = document.getElementById("dlBody");
-    dict.forEach((t) => { const a = h("a", { href: "data/csv/" + t.name + ".csv", download: t.name + ".csv", class: "btn sm", text: "⤓ CSV" }); dl.append(h("tr", {}, [h("td", {}, [h("code", { text: t.name })]), h("td", { text: t.kind === "fact" ? "Fait" : "Dimension" }), h("td", { text: fmt.num(t.rows) }), h("td", {}, [a])])); });
+    dict.forEach((t) => { const a = h("a", { href: "data/csv/" + t.name + ".csv", download: t.name + ".csv", class: "btn sm", text: "CSV" }); dl.append(h("tr", {}, [h("td", {}, [h("code", { text: t.name })]), h("td", { text: t.kind === "fact" ? "Fait" : "Dimension" }), h("td", { text: fmt.num(t.rows) }), h("td", {}, [a])])); });
   });
   document.getElementById("runCmd").append(codeBlock("terminal", "pip install pandas numpy\npython etl/run_pipeline.py     # ~40 s : génère bronze → silver → gold, tests, agrégats\npython etl/test_sql.py         # valide DDL, SCD2 et 8 requêtes sur SQLite\npython etl/build_snippets.py   # met à jour le code affiché sur le site", "py"));
   document.getElementById("tree").append(codeBlock("arborescence", `├── index.html · projet-powerbi.html · data-warehouse.html   site statique

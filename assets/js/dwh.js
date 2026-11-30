@@ -61,9 +61,9 @@
     const sum = document.getElementById("dqSummary"), body = document.getElementById("dqBody");
     let filter = "all";
     const draw = () => { body.replaceChildren(); DQ.tests.filter((t) => filter === "all" || t.status === filter).forEach((t) => body.append(h("tr", {}, [
-      h("td", {}, [h("span", { class: "badge " + t.status, text: t.status === "pass" ? "✔ OK" : t.status === "warn" ? "⚠ Alerte" : "✖ Échec" })]), h("td", { text: t.layer }), h("td", {}, [h("code", { text: t.table })]), h("td", {}, [h("code", { text: t.test })]),
+      h("td", {}, [h("span", { class: "badge " + t.status, text: t.status === "pass" ? "OK" : t.status === "warn" ? "Alerte" : "Échec" })]), h("td", { text: t.layer }), h("td", {}, [h("code", { text: t.table })]), h("td", {}, [h("code", { text: t.test })]),
       h("td", { text: t.checked_rows != null ? N(t.checked_rows) : "—" }), h("td", { text: N(t.failing_rows), style: t.failing_rows ? "font-weight:600" : "" }), h("td", { text: t.detail })]))); };
-    [["all", `${DQ.total} tests`], ["pass", `✔ ${DQ.passed} réussis`], ["warn", `⚠ ${DQ.warnings} alertes`], ["fail", `✖ ${DQ.failed} échec`]].forEach(([k, l]) => { const b = h("button", { type: "button", class: "btn sm", "aria-pressed": String(k === "all"), text: l }); b.addEventListener("click", () => { filter = k; sum.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); draw(); }); sum.append(b); });
+    [["all", `${DQ.total} tests`], ["pass", `${DQ.passed} réussis`], ["warn", `${DQ.warnings} alertes`], ["fail", `${DQ.failed} échec`]].forEach(([k, l]) => { const b = h("button", { type: "button", class: "btn sm", "aria-pressed": String(k === "all"), text: l }); b.addEventListener("click", () => { filter = k; sum.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); draw(); }); sum.append(b); });
     draw();
 
     /* ── 7. Code ──────────────────────────────────────────────────────── */

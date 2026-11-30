@@ -4,9 +4,9 @@
   document.getElementById("yr").textContent = new Date().getFullYear();
 
   /* ── Radar ────────────────────────────────────────────────────────────── */
-  const axes = [["BI & dataviz", 3], ["Modélisation DWH", 3], ["SQL", 4], ["Python / ELT", 2.5], ["Développement & algo", 3.5], ["Qualité & statistiques", 3]];
+  const axes = [["BI et dataviz", 3], ["Modélisation", 3], ["SQL", 4], ["Python", 2.5], ["Dév. et algo", 3.5], ["Qualité et stats", 3]];
   Viz.mount(document.getElementById("radar"), (box, W, T) => {
-    const S = Math.min(W, 420), cx = W / 2, cy = S / 2 + 6, R = Math.max(70, Math.min(W / 2 - 110, 125)), n = axes.length, svg = Viz.svg;
+    const S = Math.min(W, 420), cx = W / 2, cy = S / 2 + 6, R = Math.max(70, Math.min(W / 2 - 96, 140)), n = axes.length, svg = Viz.svg;
     const pt = (i, v) => { const a = -Math.PI / 2 + (i / n) * Math.PI * 2; return [cx + Math.cos(a) * R * (v / 5), cy + Math.sin(a) * R * (v / 5)]; };
     const s = svg("svg", { width: W, height: S + 12, class: "radar", role: "img", "aria-label": "Radar : " + axes.map((a) => a[0] + " " + a[1] + "/5").join(", ") });
     for (let r = 1; r <= 5; r++) s.append(svg("polygon", { points: axes.map((_, i) => pt(i, r).join(",")).join(" "), fill: "none", stroke: T.grid }));
@@ -24,7 +24,7 @@
     const sum = (a, b) => monthly.slice(a, b).reduce((x, y) => x + y, 0);
     const cur = sum(22, 34), prev = sum(10, 22);
     document.getElementById("heroFig").textContent = fmt.eurK(cur);
-    const d = cur / prev - 1, el = document.getElementById("heroDelta"); el.textContent = (d >= 0 ? "▲ " : "▼ ") + fmt.signedPct(d);
+    const d = cur / prev - 1, el = document.getElementById("heroDelta"); el.textContent = fmt.signedPct(d);
     const mo = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
     const lab = (i) => mo[+meta.months[i].slice(5) - 1] + " " + meta.months[i].slice(2, 4);
     Viz.cols(document.getElementById("heroChart"), { values: monthly, x: meta.months, xTick: (i) => (meta.months[i].endsWith("-01") ? meta.months[i].slice(0, 4) : ""), xFull: lab, fmt: fmt.eurK, measure: "CA net", height: 130, highlight: (i) => i >= 22, aria: "CA net mensuel" });

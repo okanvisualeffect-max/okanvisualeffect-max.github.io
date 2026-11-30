@@ -2,21 +2,21 @@
 (function () {
   const root = document.documentElement;
 
-  /* ── Thème (sombre par défaut) ────────────────────────────────────────── */
+  /* ── Thème (clair par défaut) ────────────────────────────────────────── */
   function applyTheme(t) { root.dataset.theme = t; window.dispatchEvent(new Event("themechange")); }
   function initTheme() {
-    let t = "dark";
-    try { t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"); } catch (e) {}
+    let t = "light";
+    try { t = localStorage.getItem("theme-v2") || "light"; } catch (e) {}
     root.dataset.theme = t;
     document.querySelectorAll("[data-theme-toggle]").forEach((b) =>
       b.addEventListener("click", () => {
         const n = root.dataset.theme === "light" ? "dark" : "light";
-        try { localStorage.setItem("theme", n); } catch (e) {}
+        try { localStorage.setItem("theme-v2", n); } catch (e) {}
         applyTheme(n);
       }));
   }
   // appliqué le plus tôt possible (évite le flash)
-  try { const s = localStorage.getItem("theme"); if (s) root.dataset.theme = s; else if (matchMedia("(prefers-color-scheme: light)").matches) root.dataset.theme = "light"; } catch (e) {}
+  try { const s = localStorage.getItem("theme-v2"); if (s) root.dataset.theme = s; } catch (e) {}
 
   /* ── Navigation mobile, apparition au scroll ──────────────────────────── */
   function initNav() {
@@ -34,7 +34,25 @@
     const els = document.querySelectorAll(".reveal");
     if (!("IntersectionObserver" in window)) return els.forEach((e) => e.classList.add("in"));
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
-    els.forEach((e) => io.observe(e));
+    els.forEach((e) => { const sibs = [...e.parentElement.children].filter((c) => c.classList.contains("reveal")); e.style.setProperty("--d", Math.min(sibs.indexOf(e), 5)); io.observe(e); });
+  }
+
+  /* ── Mouvements : capsule de navigation, estompage du hero, inclinaison ── */
+  function initMotion() {
+    const nav = document.querySelector(".nav"), hero = document.querySelector(".hero .container");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let tick = false;
+    const onScroll = () => {
+      const y = window.scrollY; nav && nav.classList.toggle("scrolled", y > 24);
+      if (hero && !calm) { const p = Math.min(1, y / (hero.offsetHeight * 0.9)); hero.style.opacity = String(1 - p * 0.85); hero.style.transform = `translate3d(0, ${p * 36}px, 0) scale(${1 - p * 0.04})`; }
+      tick = false;
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+    if (calm || !matchMedia("(hover: hover)").matches) return;
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = `perspective(1100px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translate3d(0, -4px, 0)`; });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
   }
 
   /* ── Compteurs animés ─────────────────────────────────────────────────── */
@@ -49,7 +67,25 @@
   function initCounters() {
     const els = document.querySelectorAll("[data-to]");
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { countUp(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
-    els.forEach((e) => io.observe(e));
+    els.forEach((e) => { const sibs = [...e.parentElement.children].filter((c) => c.classList.contains("reveal")); e.style.setProperty("--d", Math.min(sibs.indexOf(e), 5)); io.observe(e); });
+  }
+
+  /* ── Mouvements : capsule de navigation, estompage du hero, inclinaison ── */
+  function initMotion() {
+    const nav = document.querySelector(".nav"), hero = document.querySelector(".hero .container");
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let tick = false;
+    const onScroll = () => {
+      const y = window.scrollY; nav && nav.classList.toggle("scrolled", y > 24);
+      if (hero && !calm) { const p = Math.min(1, y / (hero.offsetHeight * 0.9)); hero.style.opacity = String(1 - p * 0.85); hero.style.transform = `translate3d(0, ${p * 36}px, 0) scale(${1 - p * 0.04})`; }
+      tick = false;
+    };
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
+    if (calm || !matchMedia("(hover: hover)").matches) return;
+    document.querySelectorAll("[data-tilt]").forEach((el) => {
+      el.addEventListener("pointermove", (e) => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5; el.style.transform = `perspective(1100px) rotateX(${-y * 5}deg) rotateY(${x * 6}deg) translate3d(0, -4px, 0)`; });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
   }
 
   /* ── Coloration syntaxique minimale (SQL / DAX / M / Python) ──────────── */
@@ -81,7 +117,7 @@
     const d = document.createElement("div"); d.className = "code";
     const h = document.createElement("header"); const s = document.createElement("span"); s.textContent = title;
     const b = document.createElement("button"); b.className = "copy"; b.type = "button"; b.textContent = "copier";
-    b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); b.textContent = "copié ✓"; } catch (e) { b.textContent = "échec"; } setTimeout(() => (b.textContent = "copier"), 1500); });
+    b.addEventListener("click", async () => { try { await navigator.clipboard.writeText(code); b.textContent = "copié"; } catch (e) { b.textContent = "échec"; } setTimeout(() => (b.textContent = "copier"), 1500); });
     h.append(s, b);
     const pre = document.createElement("pre"); const c = document.createElement("code"); c.innerHTML = highlight(code, lang); pre.append(c);
     d.append(h, pre); return d;
@@ -102,5 +138,5 @@
   };
 
   window.OR = { applyTheme, highlight, codeBlock, loadJSON, fmt, countUp };
-  document.addEventListener("DOMContentLoaded", () => { initTheme(); initNav(); initReveal(); initCounters(); document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print())); });
+  document.addEventListener("DOMContentLoaded", () => { initTheme(); initNav(); initReveal(); initMotion(); initCounters(); document.querySelectorAll("[data-print]").forEach((b) => b.addEventListener("click", () => window.print())); });
 })();

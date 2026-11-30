@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Architecture data warehouse — Modélisation dimensionnelle, ELT, qualité</title>
 <meta name="description" content="Architecture médaillon, schéma en étoile, SCD type 2, pipeline ELT et tests de qualité : les principes d'un entrepôt de données, démontrés sur un projet complet.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2c811'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%231b1600'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%231b1600'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='%231b1600'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%23ffffff'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <div class="container">
-    <a class="brand" href="index.html" aria-label="Accueil"><span class="brand-mark">OS</span><span>Okan SAHIN</span></a>
+    <a class="brand" href="index.html" aria-label="Accueil"><img src="assets/img/okan-96.jpg" alt="" width="38" height="38"><span>Okan SAHIN</span></a>
     <nav class="nav-links" aria-label="Navigation principale">
-      <a href="#architecture">Architecture</a><a href="#modelisation">Modélisation</a><a href="#scd">SCD</a><a href="#pipeline">Pipeline</a><a href="#qualite">Qualité</a><a href="#gouvernance">Gouvernance</a><a href="#code">Code</a><a href="projet-powerbi.html">Rapport Power BI →</a>
+      <a href="#architecture">Architecture</a><a href="#modelisation">Modélisation</a><a href="#scd">SCD</a><a href="#pipeline">Pipeline</a><a href="#qualite">Qualité</a><a href="#gouvernance">Gouvernance</a><a href="#code">Code</a><a href="projet-powerbi.html">Rapport Power BI</a>
     </nav>
     <div class="nav-tools">
       <button class="icon-btn" data-theme-toggle aria-label="Changer de thème"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -30,7 +32,7 @@
     <div class="eyebrow">Data engineering</div>
     <h1>De la donnée brute à un entrepôt fiable.</h1>
     <p class="lead">Les principes d'un data warehouse, démontrés sur le projet Retail Analytics 360 : chaque schéma, chiffre et test de cette page provient d'une exécution réelle du pipeline du dépôt.</p>
-    <div class="disclaimer"><span aria-hidden="true">ℹ️</span><span>Données 100 % synthétiques. Les outils cités comme « équivalents » (dbt, Airflow, Fabric…) illustrent des correspondances de concepts : le pipeline du dépôt est écrit en Python et SQL standard.</span></div>
+    <div class="disclaimer"><span>Données 100 % synthétiques. Les outils cités comme « équivalents » (dbt, Airflow, Fabric…) illustrent des correspondances de concepts : le pipeline du dépôt est écrit en Python et SQL standard.</span></div>
   </div>
 </div>
 
@@ -45,7 +47,7 @@
 </section>
 
 <!-- ═══════════ Modélisation ═══════════ -->
-<section id="modelisation" style="background:var(--surface);border-block:1px solid var(--border)">
+<section id="modelisation" class="band">
   <div class="container">
     <div class="section-head"><div class="eyebrow">2 · Modélisation dimensionnelle</div><h2 class="title">Un schéma en étoile (Kimball).</h2>
       <p class="lead">Le modèle sert la lecture : faits au centre, dimensions descriptives autour. Cliquez sur une table pour voir son grain, ses clés et ses colonnes.</p></div>
@@ -81,7 +83,7 @@
         <div class="fgroup"><label>Stratégie</label><div class="seg" id="scdType"><button type="button" data-t="1" aria-pressed="false">Type 1 · écraser</button><button type="button" data-t="2" aria-pressed="true">Type 2 · versionner</button><button type="button" data-t="3" aria-pressed="false">Type 3 · colonne « précédent »</button></div></div>
         <div class="fgroup"><label for="scdDate">Date du déménagement</label><select class="sel" id="scdDate"><option value="2025-01-15">15/01/2025</option><option value="2025-06-01" selected>01/06/2025</option><option value="2026-01-10">10/01/2026</option></select></div>
         <div class="fgroup"><label for="scdReg">Nouvelle région</label><select class="sel" id="scdReg"><option>Bretagne</option><option>Île-de-France</option><option>Grand Est</option></select></div>
-        <button class="btn primary sm" id="scdApply" type="button">Appliquer le changement CRM</button><button class="btn sm" id="scdReset" type="button">↺ Réinitialiser</button>
+        <button class="btn primary sm" id="scdApply" type="button">Appliquer le changement CRM</button><button class="btn sm" id="scdReset" type="button">Réinitialiser</button>
       </div>
       <div class="grid g2" style="gap:28px;align-items:start">
         <div><h4 style="font-size:15px;margin-bottom:10px">dim_customer — client C00412</h4><div style="overflow:auto"><table class="scd-table" id="scdTable"></table></div><p class="note" id="scdNote"></p></div>
@@ -93,11 +95,11 @@
 </section>
 
 <!-- ═══════════ Pipeline ═══════════ -->
-<section id="pipeline" style="background:var(--surface);border-block:1px solid var(--border)">
+<section id="pipeline" class="band">
   <div class="container">
     <div class="section-head"><div class="eyebrow">4 · Pipeline ELT</div><h2 class="title">Un pipeline rejouable, avec rejets tracés.</h2>
       <p class="lead">Cinq étapes enchaînées par un orchestrateur. Aucune suppression silencieuse : tout ce qui n'est pas corrigeable part en quarantaine avec son motif et son montant.</p></div>
-    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px"><b>Graphe d'exécution (DAG)</b><button class="btn sm" id="runDag" type="button">▶ Simuler une exécution</button></div><div id="dag"></div><p class="note">Durées réelles de la dernière exécution des étapes 02, 03 et 04 ; équivalent d'un DAG Airflow ou d'un pipeline Fabric / Data Factory.</p></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px"><b>Graphe d'exécution (DAG)</b><button class="btn sm" id="runDag" type="button">Simuler une exécution</button></div><div id="dag"></div><p class="note">Durées réelles de la dernière exécution des étapes 02, 03 et 04 ; équivalent d'un DAG Airflow ou d'un pipeline Fabric / Data Factory.</p></div>
     <h3 style="font-size:22px;margin:48px 0 6px">Traçabilité des volumes</h3>
     <p class="muted" style="margin-bottom:16px">Le brut est réconcilié avec le silver : rien ne disparaît sans explication.</p>
     <div class="lineage" id="lineage"></div>
@@ -122,16 +124,16 @@
 </section>
 
 <!-- ═══════════ Gouvernance ═══════════ -->
-<section id="gouvernance" style="background:var(--surface);border-block:1px solid var(--border)">
+<section id="gouvernance" class="band">
   <div class="container">
     <div class="section-head"><div class="eyebrow">6 · Gouvernance</div><h2 class="title">La donnée est un produit : documentée, protégée, traçable.</h2></div>
     <div class="grid g3">
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">📖 Dictionnaire de données</h4><p class="muted" style="font-size:14px">Chaque colonne du modèle gold a un type, un rôle (clé, mesure, attribut historisé) et une définition métier, consultable dans le schéma ci-dessus et exporté en JSON.</p></div>
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">🛡️ RGPD par conception</h4><p class="muted" style="font-size:14px">L'e-mail, donnée directement identifiante, est remplacé dès le silver par un hash salé ; les analyses n'en ont jamais besoin. Minimisation, pseudonymisation et durée de conservation sont documentées.</p></div>
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">🧬 Lignage</h4><p class="muted" style="font-size:14px">Source → bronze → silver → gold → modèle sémantique → rapport : chaque indicateur est remonté jusqu'à son système source, avec les règles appliquées entre deux couches.</p></div>
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">🏷️ Conventions de nommage</h4><p class="muted" style="font-size:14px">snake_case, préfixes <code>dim_</code> / <code>fact_</code>, <code>*_key</code> pour les clés de substitution, <code>*_id</code> pour les clés naturelles, <code>is_*</code> pour les booléens, <code>-1</code> pour l'inconnu.</p></div>
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">🔐 Accès &amp; sécurité</h4><p class="muted" style="font-size:14px">Séparation des couches par droits, lecture seule pour les consommateurs, sécurité au niveau des lignes dans le modèle sémantique (démonstration dans le rapport).</p></div>
-      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">📜 Contrat de données</h4><p class="muted" style="font-size:14px">Les tests de la couche gold jouent le rôle de contrat avec les consommateurs : grain, clés, plages de valeurs et fraîcheur sont vérifiés à chaque exécution.</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">Dictionnaire de données</h4><p class="muted" style="font-size:14px">Chaque colonne du modèle gold a un type, un rôle (clé, mesure, attribut historisé) et une définition métier, consultable dans le schéma ci-dessus et exporté en JSON.</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">RGPD par conception</h4><p class="muted" style="font-size:14px">L'e-mail, donnée directement identifiante, est remplacé dès le silver par un hash salé ; les analyses n'en ont jamais besoin. Minimisation, pseudonymisation et durée de conservation sont documentées.</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">Lignage</h4><p class="muted" style="font-size:14px">Source → bronze → silver → gold → modèle sémantique → rapport : chaque indicateur est remonté jusqu'à son système source, avec les règles appliquées entre deux couches.</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">Conventions de nommage</h4><p class="muted" style="font-size:14px">snake_case, préfixes <code>dim_</code> / <code>fact_</code>, <code>*_key</code> pour les clés de substitution, <code>*_id</code> pour les clés naturelles, <code>is_*</code> pour les booléens, <code>-1</code> pour l'inconnu.</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">Accès &amp; sécurité</h4><p class="muted" style="font-size:14px">Séparation des couches par droits, lecture seule pour les consommateurs, sécurité au niveau des lignes dans le modèle sémantique (démonstration dans le rapport).</p></div>
+      <div class="card"><h4 style="font-size:18px;margin-bottom:8px">Contrat de données</h4><p class="muted" style="font-size:14px">Les tests de la couche gold jouent le rôle de contrat avec les consommateurs : grain, clés, plages de valeurs et fraîcheur sont vérifiés à chaque exécution.</p></div>
     </div>
   </div>
 </section>
@@ -154,7 +156,7 @@
 </section>
 </main>
 
-<footer><div class="container"><span>© <span id="yr"></span> Okan SAHIN · Projet de démonstration (données synthétiques)</span><span><a href="index.html">← Retour au CV</a> · <a href="projet-powerbi.html">Rapport Power BI →</a></span></div></footer>
+<footer><div class="container"><span>© <span id="yr"></span> Okan SAHIN · Projet de démonstration (données synthétiques)</span><span><a href="index.html">Retour au CV</a> · <a href="projet-powerbi.html">Rapport Power BI</a></span></div></footer>
 
 <script src="assets/js/common.js"></script>
 <script src="assets/js/viz.js"></script>

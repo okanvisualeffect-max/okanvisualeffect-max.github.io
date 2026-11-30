@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +7,18 @@
 <meta name="description" content="Okan SAHIN, étudiant en Master Informatique à Metz, recherche un stage data (analyst, BI, IA) dès mars 2027. CV interactif orienté data : modélisation dimensionnelle, Power BI, SQL, Python, qualité et gouvernance des données. Projet de démonstration complet avec rapport interactif.">
 <meta property="og:title" content="Okan SAHIN — Data Analyst · BI · Data Warehouse">
 <meta property="og:description" content="CV interactif + projet Power BI de démonstration, modèle en étoile, pipeline ELT et tests de qualité.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f2c811'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%231b1600'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%231b1600'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='%231b1600'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Crect x='7' y='16' width='4' height='9' rx='1' fill='%23ffffff'/%3E%3Crect x='14' y='10' width='4' height='15' rx='1' fill='%23ffffff'/%3E%3Crect x='21' y='6' width='4' height='19' rx='1' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/css/style.css">
-<style>
-  .t-s1 { fill: var(--s1); } .t-s2 { fill: var(--s2); } .t-s3 { fill: var(--s3); } .t-m { fill: var(--muted-mark); } .t-line { stroke: var(--axis); fill: none; stroke-width: 1.5; } .t-box { fill: var(--surface); stroke: var(--border-strong); }
-  .t-ink { fill: var(--ink-2); font: 500 10px var(--mono); }
-</style>
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="nav">
   <div class="container">
-    <a class="brand" href="#top" aria-label="Accueil"><span class="brand-mark">OS</span><span>Okan SAHIN</span></a>
+    <a class="brand" href="#top" aria-label="Accueil"><img src="assets/img/okan-96.jpg" alt="" width="38" height="38"><span>Okan SAHIN</span></a>
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#profil">Profil</a><a href="#methode">Méthode</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#parcours">Parcours</a><a href="#contact">Contact</a>
     </nav>
@@ -36,25 +34,30 @@
 <section class="hero">
   <div class="container">
     <div>
-      <div class="eyebrow">Master Informatique · Data analyst / scientist · BI · IA</div>
-      <h1>Okan <em>SAHIN</em></h1>
-      <p class="role">Je contribue à toute la chaîne décisionnelle — collecte, transformation, modélisation, reporting de KPI — au service des métiers. À la recherche d'un stage de fin de Master (≥ 18 semaines) dès fin mars / début avril 2027.</p>
-      <div class="hero-cta">
-        <a class="btn primary" href="projet-powerbi.html">▶ Explorer le rapport Power BI</a>
-        <a class="btn" href="data-warehouse.html">Architecture data warehouse</a>
-        <button class="btn no-print" data-print type="button">⤓ CV en PDF</button>
+      <div class="hero-id" data-seq style="--i:0">
+        <img class="portrait" src="assets/img/okan.jpg" alt="Portrait d'Okan Sahin" width="104" height="104">
+        <div><span class="status glass">Disponible pour un stage dès mars 2027</span><small>Master Informatique, Université de Lorraine, Metz</small></div>
       </div>
-      <div class="hero-meta">
-        <span class="chip brand">Stage dès mars 2027</span><span class="chip">Power BI · DAX</span><span class="chip">Modélisation dimensionnelle</span><span class="chip">SQL avancé</span><span class="chip">Python · ELT</span><span class="chip">Qualité des données</span>
+      <h1 data-seq style="--i:1">Okan SAHIN</h1>
+      <p class="role" data-seq style="--i:2">Je transforme des données brutes en modèles fiables et en tableaux de bord utiles aux métiers : collecte, transformation, modélisation, reporting de KPI.</p>
+      <div class="hero-cta" data-seq style="--i:3">
+        <a class="btn primary" href="projet-powerbi.html">Explorer le rapport Power BI</a>
+        <a class="btn" href="data-warehouse.html">Entrepôt de données</a>
+        <button class="btn no-print" data-print type="button">CV en PDF</button>
+      </div>
+      <div class="hero-meta" data-seq style="--i:4">
+        <span class="chip">Power BI et DAX</span><span class="chip">Modélisation dimensionnelle</span><span class="chip">SQL avancé</span><span class="chip">Python</span><span class="chip">Qualité des données</span>
       </div>
     </div>
-    <a class="card livecard reveal" href="projet-powerbi.html" style="text-decoration:none" aria-label="Aperçu du rapport Power BI de démonstration">
-      <header><span class="k">Maison Orion · CA net, 12 derniers mois</span><span class="chip">démo</span></header>
+    <div data-seq style="--i:3">
+    <a class="livecard" data-tilt href="projet-powerbi.html" style="text-decoration:none" aria-label="Aperçu du rapport Power BI de démonstration">
+      <header><span class="k">Maison Orion, chiffre d'affaires net sur 12 mois</span><span class="chip">démo</span></header>
       <div class="hero-fig" id="heroFig">—</div>
-      <div><span class="delta good" id="heroDelta"></span> <span class="muted" style="font-size:12px">vs 12 mois précédents</span></div>
-      <div id="heroChart" style="margin-top:10px"></div>
-      <div class="foot"><span>Projet fictif · données synthétiques</span><span>Ouvrir le rapport →</span></div>
+      <div><span class="delta good" id="heroDelta"></span> <span class="muted" style="font-size:13px">par rapport aux 12 mois précédents</span></div>
+      <div id="heroChart" style="margin-top:14px"></div>
+      <div class="foot"><span>Projet fictif, données synthétiques</span><span class="more">Ouvrir le rapport</span></div>
     </a>
+    </div>
   </div>
 </section>
 
@@ -78,14 +81,14 @@
       <p class="lead" style="margin-top:0">Étudiant en Master Informatique à l'UFR MIM de Metz (Université de Lorraine), je recherche une activité professionnelle autour du traitement de données. Mon profil est orienté data, rigueur et performance, avec de solides résultats en analyse de données et en optimisation, et une vraie culture de la restitution (data visualisation). Ma mission récente : auditer des relevés de comptage énergétique entre deux systèmes pour repérer et catégoriser les écarts.</p>
       <p class="muted">Ce que je cherche à démontrer sur ce site : une chaîne data <b style="color:var(--ink)">complète et reproductible</b> — des sources brutes jusqu'au rapport — avec des choix de modélisation justifiés, des contrôles qualité mesurés et du code lisible. Le projet présenté est fictif, ses données sont synthétiques, et tout le code est dans le dépôt.</p>
       <div class="hero-meta">
-        <span class="chip">📍 Metz, France · permis B</span><span class="chip">🗣 Français · Turc · Anglais C1</span><span class="chip">🎯 Stage de validation de Master SID</span>
+        <span class="chip">Metz, France</span><span class="chip">Permis B, véhiculé</span><span class="chip">Français, turc, anglais C1</span><span class="chip">Stage de validation de Master SID</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════ MÉTHODE ═══════════════════════════ -->
-<section id="methode" style="background:var(--surface);border-block:1px solid var(--border)">
+<section id="methode" class="band">
   <div class="container">
     <div class="section-head reveal"><div class="eyebrow">Méthode</div><h2 class="title">La chaîne de valeur data, de bout en bout.</h2>
       <p class="lead">Chaque étape est illustrée par un livrable réel dans le projet de démonstration : code, requêtes, rapport ou test.</p></div>
@@ -105,7 +108,7 @@
 <section id="competences">
   <div class="container">
     <div class="section-head reveal"><div class="eyebrow">Compétences</div><h2 class="title">Une expertise structurée, pas une liste d'outils.</h2>
-      <p class="lead">Les points indiquent mon niveau d'autonomie (●●● = autonome sur des sujets complexes). Power BI, DAX et l'entrepôt de données sont mis en pratique dans le projet de démonstration de ce site ; le reste vient de mon cursus, de mes missions et de mes projets.</p></div>
+      <p class="lead">Les points indiquent mon niveau d'autonomie (trois points : autonome sur des sujets complexes). Power BI, DAX et l'entrepôt de données sont mis en pratique dans le projet de démonstration de ce site ; le reste vient de mon cursus, de mes missions et de mes projets.</p></div>
     <div class="skills">
       <div class="card radar-card reveal" style="padding:24px 16px"><div id="radar" aria-label="Radar des domaines de compétence"></div><p class="note" style="text-align:center">Auto-évaluation par domaine (0–5)</p></div>
       <div class="skills-cols">
@@ -142,7 +145,7 @@
 </section>
 
 <!-- ═══════════════════════════ PROJETS ═══════════════════════════ -->
-<section id="projets" style="background:var(--surface);border-block:1px solid var(--border)">
+<section id="projets" class="band">
   <div class="container">
     <div class="section-head reveal"><div class="eyebrow">Projet phare</div><h2 class="title">Retail Analytics 360 — un projet data complet.</h2>
       <p class="lead">Une enseigne omnicanale fictive, « Maison Orion » : 34 mois de ventes, 9 600 clients, 60 produits, 13 régions. Données synthétiques, reproductibles à la graine près.</p></div>
@@ -151,13 +154,13 @@
         <div class="thumb"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g class="t-box"><rect x="16" y="16" width="100" height="44" rx="8" class="t-box"/><rect x="126" y="16" width="100" height="44" rx="8" class="t-box"/><rect x="236" y="16" width="108" height="44" rx="8" class="t-box"/></g><rect x="26" y="28" width="46" height="6" rx="3" class="t-m"/><rect x="26" y="40" width="64" height="10" rx="3" class="t-s1"/><rect x="136" y="28" width="46" height="6" rx="3" class="t-m"/><rect x="136" y="40" width="54" height="10" rx="3" class="t-s1"/><rect x="246" y="28" width="46" height="6" rx="3" class="t-m"/><rect x="246" y="40" width="70" height="10" rx="3" class="t-s1"/>
           <rect x="16" y="72" width="214" height="102" rx="8" class="t-box"/><path d="M28 150 L60 138 L92 142 L124 120 L156 126 L188 100 L218 92" class="t-line" style="stroke:var(--s1);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"/><path d="M28 156 L60 150 L92 152 L124 138 L156 140 L188 126 L218 120" class="t-line" style="stroke:var(--muted-mark);stroke-width:2.5"/>
           <rect x="240" y="72" width="104" height="102" rx="8" class="t-box"/><rect x="252" y="88" width="62" height="9" rx="2" class="t-s1"/><rect x="252" y="104" width="48" height="9" rx="2" class="t-s1" style="opacity:.8"/><rect x="252" y="120" width="40" height="9" rx="2" class="t-s1" style="opacity:.6"/><rect x="252" y="136" width="30" height="9" rx="2" class="t-s1" style="opacity:.45"/><rect x="252" y="152" width="22" height="9" rx="2" class="t-s1" style="opacity:.3"/></svg></div>
-        <div class="body"><div class="tags"><span class="chip brand">Power BI</span><span class="chip">DAX</span><span class="chip">5 pages</span></div><h3>Rapport interactif</h3><p>Filtrage croisé, RLS simulée, prévision, cohortes, RFM, Pareto, cascade. Modèle sémantique et mesures DAX documentés.</p><span class="go">Ouvrir le rapport →</span></div></a>
+        <div class="body"><div class="tags"><span class="chip brand">Power BI</span><span class="chip">DAX</span><span class="chip">5 pages</span></div><h3>Rapport interactif</h3><p>Filtrage croisé, RLS simulée, prévision, cohortes, RFM, Pareto, cascade. Modèle sémantique et mesures DAX documentés.</p><span class="go">Ouvrir le rapport</span></div></a>
       <a class="card project reveal" href="data-warehouse.html">
         <div class="thumb"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M180 95 L70 40 M180 95 L290 40 M180 95 L70 150 M180 95 L290 150 M180 95 L180 30" class="t-line"/><rect x="140" y="75" width="80" height="40" rx="8" class="t-box" style="stroke:var(--s1);stroke-width:2"/><text x="180" y="99" text-anchor="middle" class="t-ink">fact_sales</text><rect x="30" y="24" width="80" height="32" rx="8" class="t-box"/><text x="70" y="44" text-anchor="middle" class="t-ink">dim_date</text><rect x="250" y="24" width="80" height="32" rx="8" class="t-box"/><text x="290" y="44" text-anchor="middle" class="t-ink">dim_product</text><rect x="30" y="134" width="80" height="32" rx="8" class="t-box"/><text x="70" y="154" text-anchor="middle" class="t-ink">dim_customer</text><rect x="250" y="134" width="80" height="32" rx="8" class="t-box"/><text x="290" y="154" text-anchor="middle" class="t-ink">dim_geography</text><rect x="140" y="14" width="80" height="32" rx="8" class="t-box"/><text x="180" y="34" text-anchor="middle" class="t-ink">dim_channel</text></svg></div>
-        <div class="body"><div class="tags"><span class="chip brand">Data warehouse</span><span class="chip">Kimball</span><span class="chip">SCD2</span></div><h3>Entrepôt de données &amp; pipeline</h3><p>Médaillon bronze/silver/gold, schéma en étoile, simulateur SCD2, DAG, 39 tests de qualité exécutés pour de vrai.</p><span class="go">Voir l'architecture →</span></div></a>
+        <div class="body"><div class="tags"><span class="chip brand">Data warehouse</span><span class="chip">Kimball</span><span class="chip">SCD2</span></div><h3>Entrepôt de données &amp; pipeline</h3><p>Médaillon bronze/silver/gold, schéma en étoile, simulateur SCD2, DAG, 39 tests de qualité exécutés pour de vrai.</p><span class="go">Voir l'architecture</span></div></a>
       <a class="card project reveal" href="projet-powerbi.html#dataset" data-tab="dataset">
         <div class="thumb"><svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect x="22" y="22" width="316" height="146" rx="8" class="t-box"/><g class="t-ink"><text x="38" y="48">-- 03_analytics.sql</text></g><rect x="38" y="60" width="90" height="7" rx="3" class="t-s1"/><rect x="134" y="60" width="60" height="7" rx="3" class="t-m"/><rect x="38" y="76" width="50" height="7" rx="3" class="t-s2"/><rect x="94" y="76" width="130" height="7" rx="3" class="t-m"/><rect x="38" y="92" width="120" height="7" rx="3" class="t-m"/><rect x="164" y="92" width="70" height="7" rx="3" class="t-s3"/><rect x="38" y="108" width="80" height="7" rx="3" class="t-s1"/><rect x="124" y="108" width="140" height="7" rx="3" class="t-m"/><rect x="38" y="124" width="60" height="7" rx="3" class="t-s2"/><rect x="104" y="124" width="100" height="7" rx="3" class="t-m"/><rect x="38" y="140" width="110" height="7" rx="3" class="t-m"/></svg></div>
-        <div class="body"><div class="tags"><span class="chip brand">SQL</span><span class="chip">Python</span><span class="chip">CSV</span></div><h3>Code &amp; jeu de données</h3><p>Pipeline Python, DDL, chargement SCD2, 8 requêtes analytiques testées, CSV prêts à charger dans Power BI.</p><span class="go">Télécharger →</span></div></a>
+        <div class="body"><div class="tags"><span class="chip brand">SQL</span><span class="chip">Python</span><span class="chip">CSV</span></div><h3>Code &amp; jeu de données</h3><p>Pipeline Python, DDL, chargement SCD2, 8 requêtes analytiques testées, CSV prêts à charger dans Power BI.</p><span class="go">Télécharger</span></div></a>
     </div>
   </div>
 </section>
@@ -188,7 +191,7 @@
 </section>
 
 <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
-<section id="contact" style="background:var(--surface);border-top:1px solid var(--border)">
+<section id="contact" class="band">
   <div class="container grid g2" style="gap:56px;align-items:center">
     <div class="reveal"><div class="eyebrow">Contact</div><h2 class="title">Parlons de vos données.</h2><p class="lead">Je cherche un stage de validation de Master (18 semaines minimum) à partir de fin mars / début avril 2027. Un entretien, un test technique, une démonstration du rapport en direct : je réponds rapidement.</p></div>
     <div class="contact-list reveal">

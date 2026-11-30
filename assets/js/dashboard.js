@@ -43,7 +43,7 @@
     const el = h("div", { class: "vis " + cls }), head = h("div", { class: "vis-h" }, [h("div", {}, [h("h4", { text: title }), sub ? h("small", { text: sub }) : null])]);
     const bodyEl = h("div", { class: "vis-body" });
     if (table) {
-      const tb = h("button", { type: "button", title: "Afficher / masquer la vue tableau", "aria-label": "Vue tableau", "aria-pressed": tableMode.has(title) }, "▦");
+      const tb = h("button", { type: "button", title: "Afficher / masquer la vue tableau", "aria-label": "Vue tableau", "aria-pressed": tableMode.has(title) }, [Viz.svg("svg", { width: 15, height: 15, viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", "stroke-width": 1.5, "aria-hidden": "true" }, [Viz.svg("rect", { x: 2, y: 2.5, width: 12, height: 11, rx: 2.5 }), Viz.svg("path", { d: "M2 6.5h12M2 10h12M6.5 6.5v7" })])]);
       const draw = () => { bodyEl.replaceChildren(); if (tableMode.has(title)) bodyEl.append(tableEl(table())); else body(bodyEl); tb.setAttribute("aria-pressed", tableMode.has(title)); };
       tb.addEventListener("click", () => { tableMode.has(title) ? tableMode.delete(title) : tableMode.add(title); draw(); });
       head.append(h("div", { class: "vis-tools" }, [tb])); el.append(head, bodyEl); draw();
@@ -60,7 +60,7 @@
   function kpi({ label, value, delta, goodUp = true, deltaTxt, hero, sparkVals, cls = "c3", plain }) {
     if (plain) return h("div", { class: "vis kpi " + cls }, [h("div", { class: "lbl", text: label }), h("div", { class: "val", text: value })]);
     let d = h("span", { class: "delta flat", text: "— pas de période de comparaison" });
-    if (delta != null && isFinite(delta)) { const good = goodUp ? delta >= 0 : delta <= 0; d = h("span", { class: "delta " + (Math.abs(delta) < 0.0005 ? "flat" : good ? "good" : "bad"), text: (delta >= 0 ? "▲ " : "▼ ") + deltaTxt(delta) }); }
+    if (delta != null && isFinite(delta)) { const good = goodUp ? delta >= 0 : delta <= 0; d = h("span", { class: "delta " + (Math.abs(delta) < 0.0005 ? "flat" : good ? "good" : "bad"), text: (/^[+−-]/.test(deltaTxt(delta)) ? "" : delta >= 0 ? "+" : "−") + deltaTxt(delta) }); }
     const el = h("div", { class: "vis kpi " + cls + (hero ? " hero-kpi" : "") }, [h("div", { class: "lbl", text: label }), h("div", { class: "val", text: value }), h("div", {}, [d, h("span", { class: "muted", style: "font-size:12px", text: pyLabel() ? "  " + pyLabel() : "" })])]);
     if (sparkVals && sparkVals.length > 2) { const sp = h("div", { class: "spark" }); el.append(sp); Viz.spark(sp, sparkVals); }
     return el;
@@ -325,7 +325,7 @@
     const T = scan(cur()), Tp = py() ? scan(py()) : null, mon = monthly(), ot = onTime(T), R = Viz.theme();
     const sev = ot >= 0.9 ? R.s[5] : ot >= 0.85 ? "var(--warn)" : "var(--critical)";
     const kp = kpi({ label: "Livraisons à l'heure (hors magasin)", value: fmt.pct(ot), delta: Tp && ot - onTime(Tp), deltaTxt: (d) => fmt.n1(Math.abs(d) * 100) + " pt", cls: "c4" });
-    kp.append(h("div", { class: "meter", style: "margin-top:10px", role: "meter", "aria-valuenow": Math.round(ot * 100), "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": "Livraison à l'heure" }, [h("div", { style: `width:${ot * 100}%;background:${sev}` })]), h("p", { class: "note", text: "Objectif 90 % · " + (ot >= 0.9 ? "✔ atteint" : ot >= 0.85 ? "⚠ vigilance" : "✖ sous le seuil") }));
+    kp.append(h("div", { class: "meter", style: "margin-top:10px", role: "meter", "aria-valuenow": Math.round(ot * 100), "aria-valuemin": 0, "aria-valuemax": 100, "aria-label": "Livraison à l'heure" }, [h("div", { style: `width:${ot * 100}%;background:${sev}` })]), h("p", { class: "note", text: "Objectif 90 % · " + (ot >= 0.9 ? "atteint" : ot >= 0.85 ? "vigilance" : "✖ sous le seuil") }));
     cv.append(kp,
       kpi({ label: "Commandes expédiées", value: fmt.num(T.shp), delta: Tp && dpct(T.shp, Tp.shp), deltaTxt: fmt.signedPct, cls: "c4" }),
       kpi({ label: "Taux de retour (CA retourné)", value: fmt.pct(retRate(T)), delta: Tp && retRate(T) - retRate(Tp), goodUp: false, deltaTxt: (d) => fmt.n1(Math.abs(d) * 100) + " pt", cls: "c4" }),
@@ -345,7 +345,7 @@
     return vis({ title: "Santé du pipeline de données", sub: "Résultats réels de la dernière exécution (étapes 01 → 05)", cls: "c6", body: (el) => {
       const L = PIPE.layers, d = DQ;
       el.append(h("div", { class: "lineage", style: "margin-bottom:14px" }, [["Bronze", L.bronze_order_lines, "lignes brutes"], ["Silver", L.silver_order_lines, "lignes valides"], ["Gold", PIPE.gold_rows.fact_sales, "lignes de faits"]].map(([a, n, s]) => h("div", {}, [h("small", { text: a }), h("b", { text: fmt.num(n) }), h("small", { text: s })]))));
-      el.append(h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" }, [h("span", { class: "badge pass", text: "✔ " + d.passed + " tests réussis" }), h("span", { class: "badge warn", text: "⚠ " + d.warnings + " alertes" }), h("span", { class: "badge " + (d.failed ? "fail" : "pass"), text: (d.failed ? "✖ " : "✔ ") + d.failed + " échec" + (d.failed > 1 ? "s" : "") })]));
+      el.append(h("div", { style: "display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" }, [h("span", { class: "badge pass", text: d.passed + " tests réussis" }), h("span", { class: "badge warn", text: d.warnings + " alertes" }), h("span", { class: "badge " + (d.failed ? "fail" : "pass"), text: d.failed + " échec" + (d.failed > 1 ? "s" : "") })]));
       const ul = h("ul", { style: "margin:0;padding-left:18px;color:var(--ink-2);font-size:13px" }); d.tests.filter((t) => t.status !== "pass").forEach((t) => ul.append(h("li", { text: `${t.table} · ${t.test} — ${fmt.num(t.failing_rows)} cas` }))); el.append(ul, h("p", { class: "note" }, [h("a", { href: "data-warehouse.html#qualite", text: "Détail des 39 tests →" })]));
     } });
   }
@@ -361,7 +361,7 @@
     [["region", "Région", (v) => regName(v)], ["channel", "Canal", (v) => M.channels[v]], ["cat", "Catégorie", (v) => M.categories[v]], ["seg", "Segment", (v) => M.segments[v]]].forEach(([k, l, f]) => {
       if (st[k] != null && !(k === "region" && rls() != null)) { const b = h("button", { type: "button", "aria-label": "Retirer le filtre " + l, text: "×" }); b.addEventListener("click", () => { st[k] = null; render(); }); activeEl.append(h("span", { class: "fchip" }, [l + " : " + f(st[k]), b])); }
     });
-    const lock = document.getElementById("rlsBadge"); lock.hidden = rls() == null; lock.textContent = rls() == null ? "" : "🔒 RLS actif : seules les données de « " + M.regions[rls()] + " » sont visibles";
+    const lock = document.getElementById("rlsBadge"); lock.hidden = rls() == null; lock.textContent = rls() == null ? "" : "RLS actif : seules les données de « " + M.regions[rls()] + " » sont visibles";
   }
   function syncFilters() {
     document.querySelectorAll("#fYear button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v) === String(st.year)));
