@@ -67,7 +67,7 @@ html.cur-dark{--cc:#f5eedf;--ch:rgba(26,26,31,.55)}
 #hd{position:fixed;inset:0 0 auto 0;z-index:120;display:flex;justify-content:space-between;align-items:center;padding:22px var(--gut);color:var(--ink);opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .7s var(--ease),transform .7s var(--ease),color .4s}
 #hd.show{opacity:1;transform:none;pointer-events:auto}
 #hd::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(245,238,223,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line-l);opacity:0;transition:opacity .5s,background .4s,border-color .4s}
-#hd.solid::before{opacity:1}
+#hd.solid::before,#hd.show::before{opacity:1}
 #hd.on-dark::before{background:rgba(18,18,22,.78);border-color:var(--line-d)}
 body:has(#menu.open) #hd::before{opacity:0}
 #hd{padding-top:14px;padding-bottom:14px}
@@ -282,6 +282,13 @@ body:has(#menu.open) .nav-l{visibility:hidden}
   .hero-p{font-size:.92rem;margin-bottom:16px}
 }
 /* ---------- portfolio ---------- */
+.hero-bg{position:absolute;inset:0;background:url(assets/ecv/hero-office.jpg) 58% 50%/cover no-repeat;transform:scale(1.14);transition:transform 2.8s var(--ease)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(245,238,223,.18),rgba(60,30,10,.1));mix-blend-mode:multiply}
+#hero.on .hero-bg{transform:scale(1.02)}
+#hero .hero-veil{background:linear-gradient(90deg,rgba(245,238,223,.96) 0,rgba(245,238,223,.9) 30%,rgba(245,238,223,.55) 50%,rgba(245,238,223,.08) 72%,transparent 100%)}
+#hero .desk{background:radial-gradient(ellipse,rgba(20,12,6,.45),transparent 68%)}
+@media(max-width:860px){#hero .hero-veil{background:linear-gradient(180deg,rgba(245,238,223,.96) 0,rgba(245,238,223,.9) 52%,rgba(245,238,223,.35) 75%,rgba(245,238,223,.1) 100%)}.hero-bg{background-position:60% 50%}}
+
 .screen.shot{padding:0}.screen.shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 .ab-top{grid-template-columns:.8fr 1.2fr}
 .ab-id{position:static}
@@ -524,6 +531,7 @@ footer{background:var(--night);color:var(--cream);padding:70px var(--gut) 30px}
     <div id="opOrange"></div>
 
     <section id="hero" class="sand" aria-label="Accueil">
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="hero-veil"></div>
       <div class="hero-tx">
         <p class="lab fd">Développeur web · Data analyst · Entrepreneur</p>
@@ -703,7 +711,7 @@ footer{background:var(--night);color:var(--cream);padding:70px var(--gut) 30px}
     <div><h5>Projets</h5><ul><li><a href="https://avostables.com/" target="_blank" rel="noopener">À vos tables</a></li><li><a href="https://www.sublime-gestion.com/" target="_blank" rel="noopener">Sublime Gestion</a></li><li><a href="https://ad-project.fr/" target="_blank" rel="noopener">AD-Project</a></li><li><a href="https://maisonfragrancia.com/" target="_blank" rel="noopener">Maison Fragrancia</a></li></ul></div>
     <div><h5>Contact</h5><ul><li><a href="https://github.com/okanvisualeffect-max" target="_blank" rel="noopener">GitHub</a></li><li>Metz, France</li></ul></div>
   </div>
-  <div class="legal"><span>© 2026 Okan Sahin. Identité visuelle inspirée de Sublime Gestion.</span><span><a href="#opening">Haut de page ↑</a></span></div>
+  <div class="legal"><span>© 2026 Okan Sahin. Identité visuelle inspirée de Sublime Gestion. Photo d'accueil : Unsplash.</span><span><a href="#opening">Haut de page ↑</a></span></div>
 </footer>
 
 <!-- ============ DÉTAILS DES PROJETS ============ -->
